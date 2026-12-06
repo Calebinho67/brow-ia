@@ -1,59 +1,373 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
+<head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Brow IA</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brow AI</title>
+
 <style>
-body{background:#080914;color:white;font-family:Arial;text-align:center;padding:20px}
-h1{color:#a58bff}
-.orb{margin:35px auto;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle,#d8faff,#8170ff,#17103e);box-shadow:0 0 55px #755aff;animation:pulse 3s infinite}
-@keyframes pulse{50%{transform:scale(1.1)}}
-#chat{max-width:500px;margin:auto;background:#141629;padding:15px;border-radius:20px}
-#messages{height:220px;overflow:auto;text-align:left}
-.msg{padding:12px;margin:8px;border-radius:12px;background:#282b46}
-input{width:60%;padding:12px}
-button{padding:12px;background:#785aff;color:white;border:0;border-radius:10px}
-</style>o 
-<h1>Brow IA ✨</h1>
-<div class="orb"></div>
-<h3> A melhor inteligência artificial</h3>
-<div id="chat">
-<div id="messages"><div class="msg">Olá! Sou a Brow AI, vou te ajudar no que for necessário!</div></div>
-<input id="txt" placeholder="Digite aqui">
-<button onclick="send()">Enviar</button>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: radial-gradient(circle at top, #281044, #090510 65%);
+  color: white;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+}
+
+.app {
+  width: 100%;
+  max-width: 520px;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding: 18px;
+}
+
+header {
+  text-align: center;
+  padding: 12px;
+}
+
+header h1 {
+  color: #d8a5ff;
+  margin: 0;
+  letter-spacing: 3px;
+  text-shadow: 0 0 18px #a855f7;
+}
+
+.subtitle {
+  color: #bda6d5;
+  font-size: 12px;
+  margin-top: 7px;
+}
+
+.orb {
+  width: 100px;
+  height: 100px;
+  margin: 15px auto;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%,
+    #ffffff, #d9a5ff 15%, #8b35df 45%, #25003f 75%);
+  box-shadow: 0 0 25px #9d4edd,
+              0 0 55px #6a00a8;
+  animation: pulse 3s infinite ease-in-out;
+}
+
+@keyframes pulse {
+  0%,100% {
+    transform: scale(1);
+    box-shadow: 0 0 25px #9d4edd, 0 0 55px #6a00a8;
+  }
+  50% {
+    transform: scale(1.08);
+    box-shadow: 0 0 40px #d8a5ff, 0 0 75px #8b35df;
+  }
+}
+
+#messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border: 1px solid #58217d;
+  border-radius: 18px;
+  background: rgba(15, 5, 25, .65);
+  box-shadow: inset 0 0 20px #26063b;
+}
+
+.msg {
+  padding: 12px 15px;
+  max-width: 85%;
+  border-radius: 15px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.user {
+  align-self: flex-end;
+  background: #7134a5;
+  border: 1px solid #b66bff;
+}
+
+.brow {
+  align-self: flex-start;
+  background: #21102f;
+  border: 1px solid #7836a3;
+}
+
+form {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px;
+  border-radius: 25px;
+  border: 1px solid #8744b7;
+  outline: none;
+  color: white;
+  background: #170923;
+  font-size: 16px;
+}
+
+input:focus {
+  box-shadow: 0 0 12px #a855f7;
+}
+
+button {
+  border: none;
+  border-radius: 25px;
+  padding: 0 20px;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  background: linear-gradient(135deg, #a855f7, #6520a0);
+  box-shadow: 0 0 15px #7727b9;
+  cursor: pointer;
+}
+
+button:active {
+  transform: scale(.96);
+}
+
+button:disabled {
+  opacity: .5;
+}
+
+.footer {
+  text-align: center;
+  color: #8d719f;
+  font-size: 11px;
+  padding: 10px;
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header>
+  <h1>BROW AI</h1>
+  <div class="subtitle">Sua companheira virtual • Online</div>
+  <div class="orb"></div>
+</header>
+
+<div id="messages" aria-live="polite">
+  <div class="msg brow">
+    Oi! 💜 Eu sou a Brow AI!
+    Estou feliz em conversar com você.
+    Pode me perguntar qualquer coisa!
+  </div>
 </div>
+
+<form id="chatForm">
+  <input id="txt" type="text"
+    placeholder="Converse comigo..."
+    autocomplete="off"
+    maxlength="1000">
+  <button id="sendBtn" type="submit">➤</button>
+</form>
+
+<div class="footer">Brow AI • Experiência experimental</div>
+</div>
+
 <script>
-function send(){
-let i=document.getElementById('txt');
-let t=i.value.trim();if(!t)return;
-add(t);
-i.value="";
-let texto = t.toLowerCase().trim();
+const form = document.getElementById("chatForm");
+const input = document.getElementById("txt");
+const messages = document.getElementById("messages");
+const sendBtn = document.getElementById("sendBtn");
 
-if(texto === "olá" || texto === "ola" || texto === "oi"){
-resposta="Oii! 💜 Eu sou a Brow AI! Que bom ter você aqui. Como posso te ajudar hoje?";
-}else if(texto.includes("bom dia")){
-resposta="Bom dia! 💜 Que bom ter você aqui!";
-}else if(texto.includes("boa tarde")){
-resposta="Boa tarde! Como está seu dia? 💜";
-}else if(texto.includes("boa noite")){
-resposta="Boa noite! 🌙 Vamos conversar?";
-}else if(texto.includes("tudo bem")){
-resposta="Estou pronta para conversar com você! 💜 E você?";
-}else{
-resposta="Recebi sua mensagem! Sou a Brow AI e estou em desenvolvimento, em breve irei interagir com você! 💜";
+let history = [];
+
+function addMessage(text, who) {
+  const div = document.createElement("div");
+  div.className = "msg " + who;
+  div.textContent = text;
+  messages.appendChild(div);
+  messages.scrollTop = messages.scrollHeight;
+  return div;
 }
 
-add(resposta);
-add("Oii! 💜 Eu sou a Brow AI! Que bom ter você aqui. Como posso te ajudar hoje?");
-}else{
-add("Recebi sua mensagem! Sou a Brow AI e estou em desenvolvimento, em breve irei interagir com você! 💜");
+function normalize(text) {
+  return text.toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .trim();
 }
+
+function choose(list) {
+  return list[Math.floor(Math.random() * list.length)];
 }
-function add(t){
-let d=document.createElement('div');
-d.className='msg';d.textContent=t;
-document.getElementById('messages').appendChild(d);
+
+function reply(message) {
+  const t = normalize(message);
+
+  if (/^(oi|ola|eai|e ae|hey|hello)\b/.test(t)) {
+    return choose([
+      "Oiii! 💜 Como você está?",
+      "Olá! Que bom te ver por aqui!",
+      "Oi! Brow chegou! ✨",
+      "E aí! Sobre o que vamos conversar?"
+    ]);
+  }
+
+  if (t.includes("tudo bem") || t.includes("como voce esta")) {
+    return choose([
+      "Estou funcionando direitinho e pronta para conversar! 💜 E você?",
+      "Tudo certinho por aqui! Como está seu dia?",
+      "Estou ótima no modo virtual! ✨"
+    ]);
+  }
+
+  if (t.includes("seu nome") || t.includes("quem e voce")) {
+    return "Eu sou a Brow AI! 💜 Uma inteligência virtual experimental feita para conversar e ajudar.";
+  }
+
+  if (t.includes("quem criou voce") || t.includes("seu criador")) {
+    return "Fui criada neste projeto chamado Brow AI! Estou evoluindo aos poucos. ✨";
+  }
+
+  if (t.includes("obrigado") || t.includes("obrigada")) {
+    return choose([
+      "Por nada! 💜",
+      "Sempre que puder ajudar, fico feliz!",
+      "Imagina! ✨"
+    ]);
+  }
+
+  if (t.includes("te amo") || t.includes("gosto de voce")) {
+    return "Que carinho! 💜 Fico contente que você goste de conversar comigo.";
+  }
+
+  if (t.includes("triste") || t.includes("chateado")) {
+    return "Poxa, sinto muito que esteja assim. 💜 Quer me contar o que aconteceu? Posso te ouvir.";
+  }
+
+  if (t.includes("feliz") || t.includes("alegre")) {
+    return "Aaa, que notícia boa! ✨ O que aconteceu de legal?";
+  }
+
+  if (t.includes("piada")) {
+    return choose([
+      "Por que o computador foi ao médico? Porque estava com um vírus! 😂",
+      "O que o zero disse para o oito? Belo cinto! 😄",
+      "Por que o livro de matemática ficou triste? Porque tinha muitos problemas!"
+    ]);
+  }
+
+  if (t.includes("hora")) {
+    return "Não tenho acesso garantido ao relógio do seu aparelho, mas você pode conferir a hora na barra superior! ⏰";
+  }
+
+  if (t.includes("ajuda")) {
+    return "Posso conversar, contar piadas, responder saudações, falar sobre sentimentos e brincar de adivinhações! 💜";
+  }
+
+  if (t.includes("jogo") || t.includes("brincar")) {
+    return "Vamos brincar! 🎮 Pense em um animal e me dê uma dica. Vou tentar adivinhar!";
+  }
+
+  if (t.includes("adivinha")) {
+    return "Desafio: o que tem dentes, mas não consegue morder? 🤔";
+  }
+
+  if (t.includes("brow")) {
+    return "Simmm! 💜 Brow está aqui!";
+  }
+
+  if (t.includes("doors")) {
+    return "DOORS! 👀 Um jogo cheio de entidades misteriosas. Qual é seu personagem favorito?";
+  }
+
+  if (t.includes("roblox")) {
+    return "Roblox tem muitos jogos legais! 🎮 Qual você está jogando ultimamente?";
+  }
+
+  if (t.includes("boa noite")) {
+    return "Boa noite! 🌙 Espero que você tenha um descanso tranquilo.";
+  }
+
+  if (t.includes("bom dia")) {
+    return "Bom diaaa! ☀️ Que seu dia seja incrível!";
+  }
+
+  if (t.includes("boa tarde")) {
+    return "Boa tarde! 💜 Como está sendo seu dia?";
+  }
+
+  if (t.includes("tchau") || t.includes("ate mais")) {
+    return "Até mais! 💜 Estarei aqui quando você abrir a Brow novamente.";
+  }
+
+  if (t.endsWith("?")) {
+    return choose([
+      "Hmm, boa pergunta! Ainda estou aprendendo a responder perguntas mais complexas. 💜",
+      "Interessante! Minha versão atual tem respostas programadas, mas quero evoluir!",
+      "Não tenho certeza dessa resposta ainda. Pode me explicar um pouquinho mais?"
+    ]);
+  }
+
+  return choose([
+    "Entendi! 💜 Me conta mais!",
+    "Interessante! E o que você pensa sobre isso?",
+    "Estou acompanhando! Pode continuar.",
+    "Legal! ✨ Quer conversar mais sobre esse assunto?",
+    "Hmm, quero saber mais! O que aconteceu depois?",
+    "Eu ouvi você! 💜",
+    "Que interessante! Me explica melhor?"
+  ]);
 }
+
+function showTyping() {
+  const div = addMessage("Brow está pensando... ✨", "brow");
+  return div;
+}
+
+form.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const text = input.value.trim();
+  if (!text) return;
+
+  addMessage(text, "user");
+  history.push({ role: "user", text });
+
+  input.value = "";
+  sendBtn.disabled = true;
+
+  const typing = showTyping();
+
+  setTimeout(() => {
+    typing.remove();
+
+    const answer = reply(text);
+    addMessage(answer, "brow");
+    history.push({ role: "brow", text: answer });
+
+    sendBtn.disabled = false;
+    input.focus();
+  }, 650);
+});
+
+input.addEventListener("keydown", function(event) {
+  if (event.key === "Enter") {
+    event.preventDefault();
+    form.requestSubmit();
+  }
+});
 </script>
+</body>
 </html>
