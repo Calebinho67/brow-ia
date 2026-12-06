@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brow AI</title>
+<style>
+body{background:#080914;color:white;font-family:Arial;text-align:center;padding:20px}
+h1{color:#a58bff}
+.orb{margin:35px auto;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle,#d8faff,#8170ff,#17103e);box-shadow:0 0 55px #755aff;animation:pulse 3s infinite}
+@keyframes pulse{50%{transform:scale(1.1)}}
+#chat{max-width:500px;margin:auto;background:#141629;padding:15px;border-radius:20px}
+#messages{height:220px;overflow:auto;text-align:left}
+.msg{padding:12px;margin:8px;border-radius:12px;background:#282b46}
+input{width:60%;padding:12px}
+button{padding:12px;background:#785aff;color:white;border:0;border-radius:10px}
+</style>
+<h1>Brow AI ✨</h1>
+<div class="orb"></div>
+<h3>Sua inteligência artificial</h3>
+<div id="chat">
+<div id="messages"><div class="msg">Olá! Sou a Brow AI!</div></div>
+<input id="txt" placeholder="Digite aqui">
+<button onclick="send()">Enviar</button>
+</div>
+<script>
+function send(){
+let i=document.getElementById('txt');
+let t=i.value.trim();if(!t)return;
+add(t);
+i.value="";
+add("Recebi sua mensagem! Sou a Brow AI e estou em desenvolvimento. 💜");
+}
+function add(t){
+let d=document.createElement('div');
+d.className='msg';d.textContent=t;
+document.getElementById('messages').appendChild(d);
+}
+</script>
+</html>
