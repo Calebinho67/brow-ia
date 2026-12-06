@@ -31,6 +31,20 @@ i.value="";
 let texto = t.toLowerCase().trim();
 
 if(texto === "olá" || texto === "ola" || texto === "oi"){
+resposta="Oii! 💜 Eu sou a Brow AI! Que bom ter você aqui. Como posso te ajudar hoje?";
+}else if(texto.includes("bom dia")){
+resposta="Bom dia! 💜 Que bom ter você aqui!";
+}else if(texto.includes("boa tarde")){
+resposta="Boa tarde! Como está seu dia? 💜";
+}else if(texto.includes("boa noite")){
+resposta="Boa noite! 🌙 Vamos conversar?";
+}else if(texto.includes("tudo bem")){
+resposta="Estou pronta para conversar com você! 💜 E você?";
+}else{
+resposta="Recebi sua mensagem! Sou a Brow AI e estou em desenvolvimento, em breve irei interagir com você! 💜";
+}
+
+add(resposta);
 add("Oii! 💜 Eu sou a Brow AI! Que bom ter você aqui. Como posso te ajudar hoje?");
 }else{
 add("Recebi sua mensagem! Sou a Brow AI e estou em desenvolvimento, em breve irei interagir com você! 💜");
