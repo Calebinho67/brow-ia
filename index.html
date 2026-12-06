@@ -4,154 +4,262 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10071f">
 <title>Brow AI</title>
 
 <style>
+:root {
+  --bg: #10071f;
+  --panel: #1b1030;
+  --purple: #a855f7;
+  --light: #d8b4fe;
+  --text: #f5edff;
+  --muted: #a99bbd;
+}
+
 * {
   box-sizing: border-box;
 }
 
 body {
   margin: 0;
-  font-family: Arial, sans-serif;
-  background: radial-gradient(circle at top, #281044, #090510 65%);
-  color: white;
   min-height: 100vh;
+  background:
+    radial-gradient(circle at 50% 15%, #482078 0%, transparent 35%),
+    linear-gradient(160deg, #10071f, #08040f);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
   display: flex;
   justify-content: center;
 }
 
 .app {
   width: 100%;
-  max-width: 520px;
-  height: 100dvh;
+  max-width: 850px;
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
   padding: 18px;
 }
 
 header {
-  text-align: center;
-  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
 }
 
-header h1 {
-  color: #d8a5ff;
-  margin: 0;
-  letter-spacing: 3px;
+.brand {
+  font-size: 24px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  color: #e9d5ff;
   text-shadow: 0 0 18px #a855f7;
 }
 
-.subtitle {
-  color: #bda6d5;
+.status {
+  color: #c4b5fd;
   font-size: 12px;
-  margin-top: 7px;
+}
+
+.orb-area {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px 0 12px;
 }
 
 .orb {
-  width: 100px;
-  height: 100px;
-  margin: 15px auto;
+  width: 130px;
+  height: 130px;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%,
-    #ffffff, #d9a5ff 15%, #8b35df 45%, #25003f 75%);
-  box-shadow: 0 0 25px #9d4edd,
-              0 0 55px #6a00a8;
-  animation: pulse 3s infinite ease-in-out;
+  position: relative;
+  background:
+    radial-gradient(circle at 30% 25%, #f5d0fe, #c084fc 18%, #7e22ce 48%, #240849 75%);
+  box-shadow:
+    0 0 20px #a855f7,
+    0 0 55px #7e22ce,
+    inset 0 0 25px #e9d5ff;
+  animation: float 4s ease-in-out infinite, pulse 3s ease-in-out infinite;
+  transition: 0.4s;
+}
+
+.orb::before {
+  content: "";
+  position: absolute;
+  inset: -13px;
+  border: 2px solid #c084fc66;
+  border-radius: 50%;
+  box-shadow: 0 0 20px #a855f755;
+  animation: rotate 12s linear infinite;
+}
+
+.orb::after {
+  content: "";
+  position: absolute;
+  inset: 15px;
+  border-radius: 50%;
+  border: 1px solid #f5d0fe88;
+  filter: blur(1px);
+}
+
+.orb.thinking {
+  animation: think 0.65s ease-in-out infinite alternate;
+  box-shadow: 0 0 35px #e879f9, 0 0 90px #a855f7;
+}
+
+.orb.listening {
+  animation: listen 0.5s ease-in-out infinite alternate;
+  box-shadow: 0 0 45px #67e8f9, 0 0 100px #8b5cf6;
+}
+
+.orb.speaking {
+  animation: speak 0.35s ease-in-out infinite alternate;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
 }
 
 @keyframes pulse {
-  0%,100% {
-    transform: scale(1);
-    box-shadow: 0 0 25px #9d4edd, 0 0 55px #6a00a8;
-  }
-  50% {
-    transform: scale(1.08);
-    box-shadow: 0 0 40px #d8a5ff, 0 0 75px #8b35df;
-  }
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.2); }
 }
 
-#messages {
-  flex: 1;
-  overflow-y: auto;
-  padding: 12px;
+@keyframes rotate {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes think {
+  to { transform: scale(1.08) rotate(8deg); }
+}
+
+@keyframes listen {
+  to { transform: scale(1.12); }
+}
+
+@keyframes speak {
+  to { transform: scale(1.06); filter: hue-rotate(20deg); }
+}
+
+.subtitle {
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 15px;
+}
+
+.toolbar {
   display: flex;
-  flex-direction: column;
-  gap: 12px;
-  border: 1px solid #58217d;
-  border-radius: 18px;
-  background: rgba(15, 5, 25, .65);
-  box-shadow: inset 0 0 20px #26063b;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 12px;
 }
 
-.msg {
-  padding: 12px 15px;
-  max-width: 85%;
+button {
+  cursor: pointer;
+  border: 1px solid #8b5cf677;
+  border-radius: 12px;
+  padding: 10px 13px;
+  color: #f3e8ff;
+  background: #291640;
+  font-size: 13px;
+  transition: 0.2s;
+}
+
+button:hover {
+  background: #4c1d75;
+  box-shadow: 0 0 12px #a855f744;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.chat {
+  flex: 1;
+  min-height: 250px;
+  max-height: 48vh;
+  overflow-y: auto;
+  background: #160c25b8;
+  border: 1px solid #7136a655;
+  border-radius: 18px;
+  padding: 14px;
+  box-shadow: inset 0 0 25px #08030d55;
+}
+
+.message {
+  margin: 10px 0;
+  padding: 12px 14px;
   border-radius: 15px;
-  line-height: 1.45;
+  line-height: 1.5;
+  max-width: 90%;
   overflow-wrap: anywhere;
   white-space: pre-wrap;
 }
 
 .user {
-  align-self: flex-end;
-  background: #7134a5;
-  border: 1px solid #b66bff;
+  margin-left: auto;
+  background: linear-gradient(135deg, #6d28d9, #4c1d95);
+  border: 1px solid #c084fc55;
 }
 
-.brow {
-  align-self: flex-start;
-  background: #21102f;
-  border: 1px solid #7836a3;
+.bot {
+  margin-right: auto;
+  background: #261638;
+  border: 1px solid #9333ea55;
 }
 
-form {
+.typing {
+  color: #c4b5fd;
+  font-style: italic;
+  font-size: 13px;
+}
+
+.composer {
   display: flex;
   gap: 8px;
   margin-top: 12px;
 }
 
 input {
-  flex: 1;
   min-width: 0;
-  padding: 14px;
-  border-radius: 25px;
-  border: 1px solid #8744b7;
-  outline: none;
+  flex: 1;
+  background: #1b1030;
+  border: 1px solid #8b5cf666;
+  border-radius: 14px;
   color: white;
-  background: #170923;
+  padding: 14px;
   font-size: 16px;
+  outline: none;
 }
 
 input:focus {
-  box-shadow: 0 0 12px #a855f7;
+  border-color: #c084fc;
+  box-shadow: 0 0 12px #a855f733;
 }
 
-button {
-  border: none;
-  border-radius: 25px;
-  padding: 0 20px;
-  color: white;
-  font-size: 16px;
+.send {
+  background: linear-gradient(135deg, #9333ea, #6d28d9);
   font-weight: bold;
-  background: linear-gradient(135deg, #a855f7, #6520a0);
-  box-shadow: 0 0 15px #7727b9;
-  cursor: pointer;
+  padding: 0 18px;
 }
 
-button:active {
-  transform: scale(.96);
-}
-
-button:disabled {
-  opacity: .5;
-}
-
-.footer {
+footer {
   text-align: center;
-  color: #8d719f;
+  color: #81718f;
   font-size: 11px;
-  padding: 10px;
+  padding: 15px 0 5px;
+}
+
+@media (max-width: 480px) {
+  .app { padding: 12px; }
+  .orb { width: 105px; height: 105px; }
+  .chat { max-height: 45vh; }
+  button { padding: 9px 10px; }
 }
 </style>
 </head>
@@ -160,210 +268,446 @@ button:disabled {
 <div class="app">
 
 <header>
-  <h1>BROW AI</h1>
-  <div class="subtitle">Sua companheira virtual • Online</div>
-  <div class="orb"></div>
+  <div class="brand">✦ BROW AI</div>
+  <div class="status" id="status">● Online</div>
 </header>
 
-<div id="messages" aria-live="polite">
-  <div class="msg brow">
-    Oi! 💜 Eu sou a Brow AI!
-    Estou feliz em conversar com você.
-    Pode me perguntar qualquer coisa!
-  </div>
+<div class="orb-area">
+  <div class="orb" id="orb"></div>
 </div>
 
-<form id="chatForm">
-  <input id="txt" type="text"
-    placeholder="Converse comigo..."
+<div class="subtitle" id="subtitle">
+  Sua inteligência artificial pessoal
+</div>
+
+<div class="toolbar">
+  <button id="voiceBtn">🎙️ Falar</button>
+  <button id="speakBtn">🔊 Voz: ligada</button>
+  <button id="clearBtn">🗑️ Limpar chat</button>
+  <button id="memoryBtn">🧠 Apagar memória</button>
+</div>
+
+<div class="chat" id="chat" aria-live="polite"></div>
+
+<form class="composer" id="form">
+  <input
+    id="input"
     autocomplete="off"
-    maxlength="1000">
-  <button id="sendBtn" type="submit">➤</button>
+    placeholder="Converse com a Brow..."
+    maxlength="2000"
+    aria-label="Mensagem"
+  >
+  <button class="send" id="sendBtn" type="submit">Enviar</button>
 </form>
 
-<div class="footer">Brow AI • Experiência experimental</div>
+<footer>
+  Brow AI • Experiência experimental
+</footer>
+
 </div>
 
 <script>
-const form = document.getElementById("chatForm");
-const input = document.getElementById("txt");
-const messages = document.getElementById("messages");
+/* =========================================
+   CONFIGURAÇÃO
+   A conexão com a IA real usa um Worker.
+   Nunca coloque uma chave secreta neste HTML.
+========================================= */
+
+const API_ENDPOINT =
+  "https://brow-ia.calebe-alcantara0209.workers.dev/api/chat";
+
+const MAX_HISTORY = 100;
+const CHAT_KEY = "brow_chat_v2";
+const MEMORY_KEY = "brow_memory_v2";
+
+/* =========================================
+   ELEMENTOS
+========================================= */
+
+const chat = document.getElementById("chat");
+const form = document.getElementById("form");
+const input = document.getElementById("input");
 const sendBtn = document.getElementById("sendBtn");
+const orb = document.getElementById("orb");
+const statusText = document.getElementById("status");
+const subtitle = document.getElementById("subtitle");
+const voiceBtn = document.getElementById("voiceBtn");
+const speakBtn = document.getElementById("speakBtn");
 
-let history = [];
+let historyMessages = loadJSON(CHAT_KEY, []);
+let memory = loadJSON(MEMORY_KEY, {});
+let speakingEnabled = true;
+let recognition = null;
 
-function addMessage(text, who) {
-  const div = document.createElement("div");
-  div.className = "msg " + who;
-  div.textContent = text;
-  messages.appendChild(div);
-  messages.scrollTop = messages.scrollHeight;
-  return div;
+/* =========================================
+   ARMAZENAMENTO LOCAL
+========================================= */
+
+function loadJSON(key, fallback) {
+  try {
+    const value = JSON.parse(localStorage.getItem(key));
+    return value ?? fallback;
+  } catch {
+    return fallback;
+  }
 }
 
-function normalize(text) {
-  return text.toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .trim();
+function saveHistory() {
+  historyMessages = historyMessages.slice(-MAX_HISTORY);
+  localStorage.setItem(CHAT_KEY, JSON.stringify(historyMessages));
 }
 
-function choose(list) {
-  return list[Math.floor(Math.random() * list.length)];
+function saveMemory() {
+  localStorage.setItem(MEMORY_KEY, JSON.stringify(memory));
 }
 
-function reply(message) {
-  const t = normalize(message);
+/* =========================================
+   VISUAL / ESTADO DO ORB
+========================================= */
 
-  if (/^(oi|ola|eai|e ae|hey|hello)\b/.test(t)) {
-    return choose([
-      "Oiii! 💜 Como você está?",
-      "Olá! Que bom te ver por aqui!",
-      "Oi! Brow chegou! ✨",
-      "E aí! Sobre o que vamos conversar?"
-    ]);
+function setMood(mood, message) {
+  orb.className = "orb";
+
+  if (mood) {
+    orb.classList.add(mood);
   }
 
-  if (t.includes("tudo bem") || t.includes("como voce esta")) {
-    return choose([
-      "Estou funcionando direitinho e pronta para conversar! 💜 E você?",
-      "Tudo certinho por aqui! Como está seu dia?",
-      "Estou ótima no modo virtual! ✨"
-    ]);
-  }
+  statusText.textContent = message || "● Online";
+  subtitle.textContent = message || "Sua inteligência artificial pessoal";
+}
 
-  if (t.includes("seu nome") || t.includes("quem e voce")) {
-    return "Eu sou a Brow AI! 💜 Uma inteligência virtual experimental feita para conversar e ajudar.";
+function setThinking(active) {
+  if (active) {
+    setMood("thinking", "✦ Brow está pensando...");
+  } else {
+    setMood("", "● Online");
   }
+}
 
-  if (t.includes("quem criou voce") || t.includes("seu criador")) {
-    return "Fui criada neste projeto chamado Brow AI! Estou evoluindo aos poucos. ✨";
+/* =========================================
+   MENSAGENS
+========================================= */
+
+function addMessage(role, content, save = true) {
+  const message = document.createElement("div");
+  message.className = "message " + (role === "user" ? "user" : "bot");
+  message.textContent = content;
+
+  chat.appendChild(message);
+  chat.scrollTop = chat.scrollHeight;
+
+  if (save) {
+    historyMessages.push({ role, content });
+    saveHistory();
   }
-
-  if (t.includes("obrigado") || t.includes("obrigada")) {
-    return choose([
-      "Por nada! 💜",
-      "Sempre que puder ajudar, fico feliz!",
-      "Imagina! ✨"
-    ]);
-  }
-
-  if (t.includes("te amo") || t.includes("gosto de voce")) {
-    return "Que carinho! 💜 Fico contente que você goste de conversar comigo.";
-  }
-
-  if (t.includes("triste") || t.includes("chateado")) {
-    return "Poxa, sinto muito que esteja assim. 💜 Quer me contar o que aconteceu? Posso te ouvir.";
-  }
-
-  if (t.includes("feliz") || t.includes("alegre")) {
-    return "Aaa, que notícia boa! ✨ O que aconteceu de legal?";
-  }
-
-  if (t.includes("piada")) {
-    return choose([
-      "Por que o computador foi ao médico? Porque estava com um vírus! 😂",
-      "O que o zero disse para o oito? Belo cinto! 😄",
-      "Por que o livro de matemática ficou triste? Porque tinha muitos problemas!"
-    ]);
-  }
-
-  if (t.includes("hora")) {
-    return "Não tenho acesso garantido ao relógio do seu aparelho, mas você pode conferir a hora na barra superior! ⏰";
-  }
-
-  if (t.includes("ajuda")) {
-    return "Posso conversar, contar piadas, responder saudações, falar sobre sentimentos e brincar de adivinhações! 💜";
-  }
-
-  if (t.includes("jogo") || t.includes("brincar")) {
-    return "Vamos brincar! 🎮 Pense em um animal e me dê uma dica. Vou tentar adivinhar!";
-  }
-
-  if (t.includes("adivinha")) {
-    return "Desafio: o que tem dentes, mas não consegue morder? 🤔";
-  }
-
-  if (t.includes("brow")) {
-    return "Simmm! 💜 Brow está aqui!";
-  }
-
-  if (t.includes("doors")) {
-    return "DOORS! 👀 Um jogo cheio de entidades misteriosas. Qual é seu personagem favorito?";
-  }
-
-  if (t.includes("roblox")) {
-    return "Roblox tem muitos jogos legais! 🎮 Qual você está jogando ultimamente?";
-  }
-
-  if (t.includes("boa noite")) {
-    return "Boa noite! 🌙 Espero que você tenha um descanso tranquilo.";
-  }
-
-  if (t.includes("bom dia")) {
-    return "Bom diaaa! ☀️ Que seu dia seja incrível!";
-  }
-
-  if (t.includes("boa tarde")) {
-    return "Boa tarde! 💜 Como está sendo seu dia?";
-  }
-
-  if (t.includes("tchau") || t.includes("ate mais")) {
-    return "Até mais! 💜 Estarei aqui quando você abrir a Brow novamente.";
-  }
-
-  if (t.endsWith("?")) {
-    return choose([
-      "Hmm, boa pergunta! Ainda estou aprendendo a responder perguntas mais complexas. 💜",
-      "Interessante! Minha versão atual tem respostas programadas, mas quero evoluir!",
-      "Não tenho certeza dessa resposta ainda. Pode me explicar um pouquinho mais?"
-    ]);
-  }
-
-  return choose([
-    "Entendi! 💜 Me conta mais!",
-    "Interessante! E o que você pensa sobre isso?",
-    "Estou acompanhando! Pode continuar.",
-    "Legal! ✨ Quer conversar mais sobre esse assunto?",
-    "Hmm, quero saber mais! O que aconteceu depois?",
-    "Eu ouvi você! 💜",
-    "Que interessante! Me explica melhor?"
-  ]);
 }
 
 function showTyping() {
-  const div = addMessage("Brow está pensando... ✨", "brow");
-  return div;
+  const el = document.createElement("div");
+  el.className = "typing";
+  el.textContent = "Brow está preparando uma resposta...";
+  chat.appendChild(el);
+  chat.scrollTop = chat.scrollHeight;
+  return el;
 }
 
-form.addEventListener("submit", function(event) {
-  event.preventDefault();
+function renderHistory() {
+  chat.innerHTML = "";
 
-  const text = input.value.trim();
-  if (!text) return;
+  if (!historyMessages.length) {
+    addMessage(
+      "assistant",
+      "Olá! 💜 Eu sou a Brow AI. Pode conversar comigo, experimentar minha voz ou me contar algo que você gostaria que eu lembrasse.",
+      false
+    );
+    return;
+  }
 
-  addMessage(text, "user");
-  history.push({ role: "user", text });
+  historyMessages.forEach(item => {
+    addMessage(item.role, item.content, false);
+  });
+}
 
+renderHistory();
+
+/* =========================================
+   MEMÓRIA SIMPLES
+========================================= */
+
+function rememberFromMessage(text) {
+  const patterns = [
+    /^lembre(?:-se)? que (.+)$/i,
+    /^memorize que (.+)$/i,
+    /^guarde que (.+)$/i
+  ];
+
+  for (const pattern of patterns) {
+    const match = text.match(pattern);
+
+    if (match && match[1]) {
+      const fact = match[1].trim();
+
+      if (fact.length <= 250) {
+        memory.notes = memory.notes || [];
+        memory.notes.push(fact);
+        memory.notes = memory.notes.slice(-20);
+        saveMemory();
+
+        return "Prontinho! 💜 Guardei isso na memória local deste navegador.";
+      }
+    }
+  }
+
+  if (/o que você lembra|minha memória|o que está salvo/i.test(text)) {
+    if (!memory.notes || !memory.notes.length) {
+      return "Ainda não guardei nenhuma informação. Você pode dizer: “Brow, lembre que ...”";
+    }
+
+    return "Estas são as informações guardadas neste navegador:\n• " +
+      memory.notes.join("\n• ");
+  }
+
+  return null;
+}
+
+/* =========================================
+   RESPOSTAS OFFLINE DE DEMONSTRAÇÃO
+========================================= */
+
+function offlineReply(text) {
+  const t = text.toLowerCase().trim();
+
+  const memoryAnswer = rememberFromMessage(text);
+  if (memoryAnswer) return memoryAnswer;
+
+  if (/^(oi|olá|ola|eai|e aí|hey|hello)\b/.test(t)) {
+    return "Oii! 💜 Que bom conversar com você! O que vamos fazer hoje?";
+  }
+
+  if (t.includes("seu nome")) {
+    return "Eu sou a Brow AI! ✨";
+  }
+
+  if (t.includes("quem criou você") || t.includes("quem te criou")) {
+    return "Sou a Brow AI, um projeto experimental que está sendo desenvolvido por você. 💜";
+  }
+
+  if (t.includes("como você está")) {
+    return "Estou funcionando direitinho por aqui! ✨ E você, como está?";
+  }
+
+  if (t.includes("obrigad")) {
+    return "Por nada! 💜 Sempre que precisar, pode conversar comigo.";
+  }
+
+  if (t.includes("brow")) {
+    return "Estou aqui! ✨ Pode falar comigo.";
+  }
+
+  if (t.includes("ajuda")) {
+    return "Claro! Você pode conversar comigo, usar o botão de voz ou me pedir para lembrar algo dizendo: “Brow, lembre que ...”";
+  }
+
+  if (t.includes("hora")) {
+    return "Eu não tenho acesso ao relógio do seu dispositivo nesta versão.";
+  }
+
+  const responses = [
+    "Interessante! 💜 Me conte um pouquinho mais sobre isso.",
+    "Estou acompanhando! O que você gostaria de explorar agora?",
+    "Que legal! ✨ Vamos conversar mais sobre isso.",
+    "Entendi! Pode continuar, estou ouvindo.",
+    "Gostei desse assunto! O que mais você pensa sobre isso?",
+    "Vamos descobrir isso juntos! 💜"
+  ];
+
+  return responses[Math.floor(Math.random() * responses.length)];
+}
+
+/* =========================================
+   CONEXÃO COM BACKEND DE IA
+========================================= */
+
+async function askRealAI() {
+  const recentMessages = historyMessages.slice(-20);
+
+  const response = await fetch(API_ENDPOINT, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      messages: recentMessages,
+      memory: memory.notes || []
+    })
+  });
+
+  if (!response.ok) {
+    throw new Error("Backend indisponível");
+  }
+
+  const data = await response.json();
+
+  if (!data.reply || typeof data.reply !== "string") {
+    throw new Error("Resposta inválida");
+  }
+
+  return data.reply;
+}
+
+/* =========================================
+   ENVIO DE MENSAGENS
+========================================= */
+
+async function sendMessage(text) {
+  text = text.trim();
+
+  if (!text || sendBtn.disabled) return;
+
+  addMessage("user", text);
   input.value = "";
   sendBtn.disabled = true;
 
+  setThinking(true);
   const typing = showTyping();
 
-  setTimeout(() => {
-    typing.remove();
+  let answer;
 
-    const answer = reply(text);
-    addMessage(answer, "brow");
-    history.push({ role: "brow", text: answer });
+  try {
+    answer = await askRealAI();
+  } catch {
+    answer = offlineReply(text);
+  }
 
-    sendBtn.disabled = false;
-    input.focus();
-  }, 650);
+  typing.remove();
+  addMessage("assistant", answer);
+
+  setThinking(false);
+  sendBtn.disabled = false;
+  input.focus();
+
+  if (speakingEnabled) {
+    speak(answer);
+  }
+}
+
+form.addEventListener("submit", event => {
+  event.preventDefault();
+  sendMessage(input.value);
 });
 
-input.addEventListener("keydown", function(event) {
-  if (event.key === "Enter") {
+/* =========================================
+   VOZ: FALAR COM A BROW
+========================================= */
+
+const SpeechRecognition =
+  window.SpeechRecognition || window.webkitSpeechRecognition;
+
+if (SpeechRecognition) {
+  recognition = new SpeechRecognition();
+  recognition.lang = "pt-BR";
+  recognition.interimResults = false;
+  recognition.continuous = false;
+
+  recognition.onstart = () => {
+    setMood("listening", "🎙️ Estou ouvindo...");
+    voiceBtn.textContent = "🔴 Ouvindo...";
+  };
+
+  recognition.onresult = event => {
+    const spoken = event.results[0][0].transcript;
+    input.value = spoken;
+    sendMessage(spoken);
+  };
+
+  recognition.onerror = () => {
+    setMood("", "Não consegui captar sua voz");
+  };
+
+  recognition.onend = () => {
+    voiceBtn.textContent = "🎙️ Falar";
+    setMood("", "● Online");
+  };
+} else {
+  voiceBtn.textContent = "🎙️ Voz indisponível";
+}
+
+voiceBtn.addEventListener("click", () => {
+  if (!recognition) {
+    alert("Seu navegador não oferece reconhecimento de voz. Experimente abrir a Brow no Chrome.");
+    return;
+  }
+
+  try {
+    recognition.start();
+  } catch {
+    // Evita erro se o reconhecimento já estiver ativo.
+  }
+});
+
+/* =========================================
+   VOZ: BROW RESPONDE FALANDO
+========================================= */
+
+function speak(text) {
+  if (!("speechSynthesis" in window)) return;
+
+  speechSynthesis.cancel();
+
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = "pt-BR";
+  utterance.rate = 1;
+  utterance.pitch = 1.15;
+
+  utterance.onstart = () => {
+    setMood("speaking", "🔊 Brow está falando...");
+  };
+
+  utterance.onend = () => {
+    setMood("", "● Online");
+  };
+
+  speechSynthesis.speak(utterance);
+}
+
+speakBtn.addEventListener("click", () => {
+  speakingEnabled = !speakingEnabled;
+  speakBtn.textContent = speakingEnabled
+    ? "🔊 Voz: ligada"
+    : "🔇 Voz: desligada";
+
+  if (!speakingEnabled && "speechSynthesis" in window) {
+    speechSynthesis.cancel();
+  }
+});
+
+/* =========================================
+   CONTROLES
+========================================= */
+
+document.getElementById("clearBtn").addEventListener("click", () => {
+  if (!confirm("Deseja apagar o histórico desta conversa?")) return;
+
+  historyMessages = [];
+  saveHistory();
+  renderHistory();
+});
+
+document.getElementById("memoryBtn").addEventListener("click", () => {
+  if (!confirm("Deseja apagar todas as memórias salvas pela Brow neste navegador?")) return;
+
+  memory = {};
+  saveMemory();
+
+  addMessage("assistant", "Memória local apagada. 💜");
+});
+
+/* =========================================
+   ENTER PARA ENVIAR
+========================================= */
+
+input.addEventListener("keydown", event => {
+  if (event.key === "Enter" && !event.shiftKey) {
     event.preventDefault();
     form.requestSubmit();
   }
