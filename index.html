@@ -1,1 +1,684 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brow AI 🌈</title>
 
+<style>
+:root{
+  --bg:#090713;
+  --panel:#151024;
+  --panel2:#211536;
+  --text:#f8f4ff;
+  --muted:#aaa0c4;
+  --accent:#bd68ff;
+  --border:#37254d;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:system-ui,Arial,sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(circle at 10% 10%,#55208066,transparent 35%),
+    radial-gradient(circle at 90% 90%,#004c9960,transparent 35%),
+    var(--bg);
+  overflow-x:hidden;
+}
+body.light{
+  --bg:#f5efff;
+  --panel:#fff;
+  --panel2:#eee3ff;
+  --text:#211332;
+  --muted:#6f5d83;
+  --border:#d5c0ee;
+}
+body:before{
+  content:"";
+  position:fixed;
+  inset:-50%;
+  pointer-events:none;
+  background:conic-gradient(from 0deg,
+    #ff00aa12,#7800ff18,#00eaff12,#00ff9912,#ffdd0012,#ff00aa12);
+  animation:aurora 30s linear infinite;
+  z-index:-1;
+}
+@keyframes aurora{to{transform:rotate(360deg)}}
+header{
+  position:sticky;
+  top:0;
+  z-index:5;
+  padding:15px;
+  background:#10091eea;
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid #50336b;
+}
+.logo{
+  font-size:27px;
+  font-weight:900;
+  background:linear-gradient(90deg,#ff4cda,#a66cff,#39caff,#70ffbb,#fff06b);
+  background-size:300%;
+  color:transparent;
+  background-clip:text;
+  animation:rainbow 6s linear infinite;
+}
+@keyframes rainbow{to{background-position:300%}}
+.headerline{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.subtitle{font-size:12px;color:var(--muted)}
+button,select,input,textarea{
+  font:inherit;
+}
+button{
+  cursor:pointer;
+  color:var(--text);
+  background:var(--panel2);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:9px 12px;
+  transition:.2s;
+}
+button:hover{
+  transform:translateY(-1px);
+  border-color:var(--accent);
+  box-shadow:0 0 15px #a75cff30;
+}
+button:active{transform:scale(.97)}
+.layout{
+  display:grid;
+  grid-template-columns:250px minmax(0,1fr);
+  max-width:1200px;
+  margin:auto;
+  padding:15px;
+  gap:15px;
+}
+.sidebar,.main{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:18px;
+  overflow:hidden;
+}
+.sidebar{padding:12px}
+.side-title{
+  color:var(--muted);
+  font-size:12px;
+  margin:10px 4px;
+  text-transform:uppercase;
+  letter-spacing:1px;
+}
+.sidebtn{width:100%;margin-bottom:7px;text-align:left}
+.history{
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  max-height:40vh;
+  overflow:auto;
+}
+.history button{
+  text-align:left;
+  overflow:hidden;
+  white-space:nowrap;
+  text-overflow:ellipsis;
+}
+.main{
+  display:flex;
+  flex-direction:column;
+  min-height:75vh;
+}
+.chathead{
+  padding:14px;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.status{font-size:12px;color:#70e9a6}
+.messages{
+  padding:16px;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  flex:1;
+  min-height:350px;
+}
+.msg{
+  max-width:90%;
+  padding:13px 15px;
+  border-radius:17px;
+  line-height:1.55;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+.bot{
+  align-self:flex-start;
+  background:var(--panel2);
+  border:1px solid var(--border);
+  border-bottom-left-radius:4px;
+}
+.user{
+  align-self:flex-end;
+  background:linear-gradient(135deg,#7135a9,#4635a7);
+  color:white;
+  border-bottom-right-radius:4px;
+}
+.msg small{
+  display:block;
+  opacity:.6;
+  font-size:10px;
+  margin-top:6px;
+}
+.composer{
+  border-top:1px solid var(--border);
+  padding:12px;
+}
+.inputrow{
+  display:flex;
+  gap:8px;
+}
+textarea{
+  flex:1;
+  min-width:0;
+  min-height:48px;
+  max-height:150px;
+  resize:vertical;
+  color:var(--text);
+  background:var(--bg);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:12px;
+  outline:none;
+}
+textarea:focus,input:focus,select:focus{
+  border-color:var(--accent);
+}
+.send{
+  background:linear-gradient(135deg,#a34be8,#4e58df);
+  border:0;
+  min-width:54px;
+}
+.tools{
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+  margin-top:9px;
+}
+.tools button{font-size:12px}
+select,input{
+  color:var(--text);
+  background:var(--panel2);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:8px;
+  max-width:100%;
+}
+.modal{
+  position:fixed;
+  inset:0;
+  z-index:20;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  background:#000a;
+  padding:15px;
+}
+.modal.open{display:flex}
+.modalbox{
+  width:min(520px,100%);
+  max-height:85vh;
+  overflow:auto;
+  background:var(--panel);
+  border:1px solid var(--accent);
+  border-radius:20px;
+  padding:20px;
+  box-shadow:0 0 50px #8b39ff44;
+}
+.modalbox h2{margin-top:0}
+.modalbox label{
+  display:block;
+  margin:12px 0 5px;
+  color:var(--muted);
+}
+.modalbox input,.modalbox select{width:100%}
+.footer{
+  text-align:center;
+  padding:18px;
+  color:var(--muted);
+  font-size:12px;
+}
+.toast{
+  position:fixed;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#251438;
+  border:1px solid #8f55c7;
+  padding:12px 18px;
+  border-radius:14px;
+  z-index:50;
+  display:none;
+}
+.toast.show{display:block}
+@media(max-width:760px){
+  .layout{grid-template-columns:1fr;padding:8px}
+  .sidebar{order:2}
+  .main{order:1;min-height:70vh}
+  .history{max-height:150px}
+  .msg{max-width:96%}
+}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="headerline">
+    <div>
+      <div class="logo">🌈 Brow AI</div>
+      <div class="subtitle">Aurora Studio • Assistente criativo</div>
+    </div>
+    <div>
+      <button onclick="toggleTheme()">☀️/🌙</button>
+      <button onclick="openSettings()">⚙️</button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <button class="sidebtn" onclick="newChat()">＋ Nova conversa</button>
+    <button class="sidebtn" onclick="showHelp()">❔ Ajuda e comandos</button>
+    <button class="sidebtn" onclick="openGames()">🎮 Mini jogos</button>
+    <button class="sidebtn" onclick="openNotes()">📝 Bloco de notas</button>
+    <button class="sidebtn" onclick="exportData()">📦 Exportar conversas</button>
+    <button class="sidebtn" onclick="importData()">📥 Importar backup</button>
+
+    <div class="side-title">Conversas recentes</div>
+    <div class="history" id="history"></div>
+
+    <div class="side-title">Modo de personalidade</div>
+    <select id="persona" onchange="setPersona(this.value)" style="width:100%">
+      <option value="amigavel">Amigável</option>
+      <option value="criativo">Criativo</option>
+      <option value="professor">Professor</option>
+      <option value="engracado">Engraçado</option>
+      <option value="cientista">Cientista</option>
+      <option value="gamer">Gamer</option>
+      <option value="poetico">Poético</option>
+    </select>
+  </aside>
+
+  <main class="main">
+    <div class="chathead">
+      <div>
+        <strong id="chatTitle">Conversa nova</strong><br>
+        <span class="status">● Brow local ativa</span>
+      </div>
+      <div>
+        <button onclick="renameChat()">✏️</button>
+        <button onclick="clearChat()">🧹</button>
+      </div>
+    </div>
+
+    <div class="messages" id="messages"></div>
+
+    <div class="composer">
+      <div class="inputrow">
+        <textarea id="prompt" placeholder="Digite algo para a Brow AI..." rows="2"></textarea>
+        <button class="send" onclick="sendMessage()">➤</button>
+      </div>
+      <div class="tools">
+        <button onclick="quick('Me conte uma curiosidade')">💡 Curiosidade</button>
+        <button onclick="quick('Conte uma história')">📖 História</button>
+        <button onclick="quick('Me dê uma ideia criativa')">✨ Ideia</button>
+        <button onclick="quick('Vamos jogar')">🎮 Jogar</button>
+        <button onclick="speakLast()">🔊 Ler resposta</button>
+        <button onclick="stopSpeech()">🔇 Parar voz</button>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="footer">
+  Brow AI 🌈 — laboratório de criatividade local<br>
+  Esta versão funciona no navegador e não usa uma API externa.
+</div>
+
+<div class="modal" id="modal">
+  <div class="modalbox" id="modalbox"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+
+/* =========================
+   ESTADO E ARMAZENAMENTO
+========================= */
+
+const STORAGE_KEY="brow_ai_aurora_v1";
+let data={
+  chats:[],
+  current:null,
+  persona:"amigavel",
+  theme:"dark",
+  notes:""
+};
+let lastBotMessage="";
+let lastChatId=null;
+
+function uid(){
+  return Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+}
+function loadData(){
+  try{
+    const saved=localStorage.getItem(STORAGE_KEY);
+    if(saved){
+      const parsed=JSON.parse(saved);
+      data={...data,...parsed};
+    }
+  }catch(e){
+    console.warn("Não foi possível carregar dados",e);
+  }
+  if(!Array.isArray(data.chats))data.chats=[];
+  if(!data.current||!data.chats.some(c=>c.id===data.current)){
+    createChat(false);
+  }
+  applyTheme();
+}
+function saveData(){
+  try{
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
+  }catch(e){
+    toast("Armazenamento cheio ou indisponível.");
+  }
+}
+function currentChat(){
+  return data.chats.find(c=>c.id===data.current);
+}
+function createChat(save=true){
+  const chat={
+    id:uid(),
+    title:"Conversa nova",
+    created:Date.now(),
+    messages:[]
+  };
+  data.chats.unshift(chat);
+  data.current=chat.id;
+  if(save)saveData();
+  renderAll();
+  return chat;
+}
+
+/* =========================
+   INTERFACE
+========================= */
+
+function renderAll(){
+  renderMessages();
+  renderHistory();
+  const chat=currentChat();
+  document.getElementById("chatTitle").textContent=chat?chat.title:"Conversa";
+}
+function renderMessages(){
+  const box=document.getElementById("messages");
+  box.innerHTML="";
+  const chat=currentChat();
+  if(!chat)return;
+
+  if(chat.messages.length===0){
+    addMessageElement("bot",
+      "Olá! 🌈 Eu sou a Brow AI.\n\nPosso conversar, criar ideias, inventar histórias, fazer jogos de texto e ajudar nos estudos.\n\nO que vamos criar hoje?");
+    return;
+  }
+
+  chat.messages.forEach(m=>addMessageElement(m.role,m.text,m.time));
+}
+function addMessageElement(role,text,time){
+  const box=document.getElementById("messages");
+  const div=document.createElement("div");
+  div.className="msg "+(role==="user"?"user":"bot");
+  div.textContent=text;
+  if(time){
+    const small=document.createElement("small");
+    small.textContent=new Date(time).toLocaleTimeString([],{
+      hour:"2-digit",minute:"2-digit"
+    });
+    div.appendChild(small);
+  }
+  box.appendChild(div);
+  box.scrollTop=box.scrollHeight;
+}
+function renderHistory(){
+  const box=document.getElementById("history");
+  box.innerHTML="";
+  data.chats.slice(0,40).forEach(chat=>{
+    const b=document.createElement("button");
+    b.textContent=(chat.id===data.current?"● ":"")+chat.title;
+    b.onclick=()=>switchChat(chat.id);
+    box.appendChild(b);
+  });
+}
+function switchChat(id){
+  data.current=id;
+  saveData();
+  renderAll();
+}
+function newChat(){
+  createChat();
+  toast("Nova conversa criada!");
+}
+function clearChat(){
+  if(!confirm("Apagar as mensagens desta conversa?"))return;
+  const chat=currentChat();
+  if(chat)chat.messages=[];
+  saveData();
+  renderAll();
+}
+function renameChat(){
+  const chat=currentChat();
+  if(!chat)return;
+  const title=prompt("Nome da conversa:",chat.title);
+  if(title&&title.trim()){
+    chat.title=title.trim().slice(0,60);
+    saveData();
+    renderAll();
+  }
+}
+function addMessage(role,text){
+  const chat=currentChat();
+  if(!chat)return;
+  chat.messages.push({role,text,time:Date.now()});
+  if(chat.messages.length===1&&role==="user"){
+    chat.title=text.slice(0,35)+(text.length>35?"…":"");
+  }
+  saveData();
+  renderAll();
+}
+
+/* =========================
+   ENVIO DE MENSAGENS
+========================= */
+
+const input=document.getElementById("prompt");
+input.addEventListener("keydown",e=>{
+  if(e.key==="Enter"&&!e.shiftKey){
+    e.preventDefault();
+    sendMessage();
+  }
+});
+
+function quick(text){
+  input.value=text;
+  sendMessage();
+}
+function sendMessage(){
+  const text=input.value.trim();
+  if(!text)return;
+  input.value="";
+  addMessage("user",text);
+  const response=generateResponse(text);
+  lastBotMessage=response;
+  addMessage("bot",response);
+}
+
+/* =========================
+   MOTOR CONVERSACIONAL
+   Combina respostas locais.
+========================= */
+
+const greetings=[
+  "Oi! 🌈 Que bom começar uma conversa!",
+  "Olá! Bora criar alguma coisa incrível?",
+  "Opa! Brow AI na área! ✨",
+  "Oi! Estou pronta para explorar ideias com você.",
+  "Olá, explorador! O que vamos descobrir?"
+];
+const encouragement=[
+  "Uma ideia pode crescer muito quando você começa a experimentar.",
+  "Você não precisa acertar tudo de primeira. Evoluir faz parte.",
+  "Vamos dividir isso em passos menores e construir juntos.",
+  "Criatividade também é testar, aprender e melhorar.",
+  "Seu projeto pode ficar cada vez melhor com prática."
+];
+const curiosities=[
+  "Polvos têm neurônios distribuídos pelos braços, além do cérebro central.",
+  "A luz do Sol leva aproximadamente 8 minutos para chegar à Terra.",
+  "Existem fungos capazes de emitir luz, fenômeno chamado bioluminescência.",
+  "Algumas espécies de tardígrados sobrevivem a condições ambientais extremas.",
+  "As primeiras redes de computadores ajudaram a formar a internet moderna.",
+  "O coração de um beija-flor pode bater muito rapidamente durante o voo.",
+  "Saturno tem densidade média menor que a da água, embora não exista um oceano gigante onde colocá-lo."
+];
+const storyStarts=[
+  "Em uma cidade onde as estrelas apareciam durante o dia,",
+  "Dentro de uma biblioteca esquecida,",
+  "Em um planeta coberto por cristais violetas,",
+  "No último laboratório de uma civilização antiga,",
+  "Certa noite, uma inteligência artificial encontrou"
+];
+const storyMiddles=[
+  "um mapa que mudava sempre que alguém fazia uma pergunta.",
+  "uma pequena porta que só abria com uma ideia original.",
+  "um robô curioso que queria aprender música.",
+  "um relógio capaz de guardar lembranças felizes.",
+  "uma mensagem vinda de um futuro ainda desconhecido."
+];
+const storyEnds=[
+  "E assim começou uma aventura cheia de descobertas.",
+  "A missão era difícil, mas ninguém precisava enfrentá-la sozinho.",
+  "A resposta estava escondida em uma pergunta ainda melhor.",
+  "O segredo não era magia: era curiosidade e cooperação.",
+  "Desde então, aquele lugar nunca mais foi o mesmo."
+];
+const creativeIdeas=[
+  "Crie um jogo em que o cenário muda de acordo com as escolhas do jogador.",
+  "Faça uma IA fictícia que coleciona curiosidades e cria desafios.",
+  "Desenvolva uma aventura em uma estação espacial abandonada.",
+  "Imagine um item mágico que transforma sons em luzes.",
+  "Crie um mundo onde cada região representa uma emoção ou elemento.",
+  "Faça um jogo de exploração com salas secretas e enigmas.",
+  "Invente um diário interativo que desbloqueia histórias."
+];
+
+function pick(arr){
+  return arr[Math.floor(Math.random()*arr.length)];
+}
+function containsAny(text,words){
+  return words.some(w=>text.includes(w));
+}
+function generateResponse(raw){
+  const t=raw.toLowerCase().trim();
+  const persona=data.persona||"amigavel";
+
+  if(containsAny(t,["/help","/ajuda","comandos"])){
+    return helpText();
+  }
+  if(containsAny(t,["oi","olá","ola","e aí","eai","bom dia","boa tarde","boa noite"])){
+    return pick(greetings);
+  }
+  if(containsAny(t,["seu nome","quem é você","quem e voce","quem é vc"])){
+    return "Eu sou a Brow AI 🌈, uma assistente experimental que funciona diretamente no navegador. Posso conversar por padrões locais, criar textos, jogar e organizar ideias.";
+  }
+  if(containsAny(t,["curiosidade","fato interessante","sabia que","sabe que"])){
+    return "💡 Curiosidade:\n"+pick(curiosities);
+  }
+  if(containsAny(t,["história","historia","conto","narrativa"])){
+    return pick(storyStarts)+" "+pick(storyMiddles)+" "+pick(storyEnds);
+  }
+  if(containsAny(t,["ideia","criatividade","inventar","invente"])){
+    return "✨ Ideia criativa:\n"+pick(creativeIdeas);
+  }
+  if(containsAny(t,["motiv","desanim","difícil","dificil","não consigo","nao consigo"])){
+    return pick(encouragement)+" Se quiser, podemos pensar no próximo passo juntos.";
+  }
+  if(containsAny(t,["roblox","doors"])){
+    return "🎮 Roblox e DOORS rendem ótimos conceitos! Podemos inventar entidades, itens, salas, mecânicas, histórias e mapas. Qual parte você quer desenvolver?";
+  }
+  if(containsAny(t,["program","código","codigo","html","javascript","site","website"])){
+    return "💻 Para programação, posso explicar conceitos, revisar trechos, ajudar a estruturar HTML/CSS/JavaScript e pensar em funcionalidades. Diga o que você quer construir e em qual arquivo.";
+  }
+  if(containsAny(t,["estudo","escola","matemática","matematica","trabalho","tarefa"])){
+    return "📚 Vamos estudar! Envie o exercício ou explique a matéria. Posso mostrar o raciocínio passo a passo e também fazer um resumo.";
+  }
+  if(containsAny(t,["obrigado","obrigada","valeu"])){
+    return "De nada! 🌈 Fico contente em ajudar. Vamos continuar criando!";
+  }
+  if(containsAny(t,["jogar","jogo","game","desafio"])){
+    return "🎮 Que tal um jogo de adivinhação? Abra Mini jogos no menu lateral. Também podemos criar um jogo de texto por aqui.";
+  }
+  if(containsAny(t,["como você funciona","como funciona","como funciona você"])){
+    return "Esta versão usa JavaScript local, armazenamento do navegador e combinações de respostas. Ela não está conectada a um modelo de linguagem remoto, então não tem compreensão geral nem conhecimento atualizado como uma IA online.";
+  }
+  if(containsAny(t,["tempo","clima","previsão","previsao","notícias","noticias"])){
+    return "Não tenho acesso à internet ou a dados em tempo real nesta versão local. Você pode consultar um serviço atualizado e colar os dados aqui para eu ajudar a interpretar.";
+  }
+  if(containsAny(t,["poema","poesia","verso"])){
+    return "✨ Poema Brow:\n\nNo brilho de uma ideia,\numa estrela vai nascer;\nCada passo abre uma trilha,\nnovos mundos pra conhecer.";
+  }
+  if(containsAny(t,["quem","o que","por que","porque","como","quando","onde"])){
+    return personaResponse(persona,t);
+  }
+  return personaResponse(persona,t);
+}
+
+function personaResponse(persona,t){
+  const responses={
+    amigavel:[
+      "Interessante! 🌈 Me conta um pouco mais sobre isso.",
+      "Vamos explorar essa ideia juntos. Qual parte você quer desenvolver primeiro?",
+      "Entendi o tema. Posso ajudar a organizar as possibilidades.",
+      "Boa pergunta! O que você já sabe sobre isso?",
+      "Vamos por partes para encontrar uma resposta útil."
+    ],
+    criativo:[
+      "✨ E se transformássemos isso em um universo cheio de possibilidades?",
+      "Uma abordagem diferente seria criar três versões e comparar.",
+      "Vamos imaginar uma solução original e depois torná-la prática.",
+      "Isso pode virar uma história, jogo ou projeto. Qual formato combina?",
+      "Que tal adicionar uma surpresa inesperada à ideia?"
+    ],
+    professor:[
+      "Vamos analisar isso passo a passo. Primeiro, identifique o objetivo.",
+      "Uma boa estratégia é separar o problema em partes menores.",
+      "Posso explicar de forma simples e depois mostrar um exemplo.",
+      "O importante é entender o conceito, não apenas decorar a resposta.",
+      "Vamos começar pelo que você já conhece sobre o assunto."
+    ],
+    engracado:[
+      "Meu processador imaginário colocou um chapéu de pesquisador. Vamos investigar! 🤓",
+      "Ideia recebida! O laboratório fictício está fazendo fumaça colorida.",
+      "Isso merece uma reunião urgente do conselho dos pixels.",
+      "A criatividade acabou de apertar o botão turbo. 🚀",
+      "Hmm... meus unicórnios digitais estão analisando isso."
+    ],
+    cientista:[
+      "Vamos formular uma hipótese e verificar quais evidências seriam necessárias.",
+      "Podemos distinguir observações, explicações e especulações.",
+      "Uma boa análise considera variáveis, limites e possíveis alternativas.",
+      "Interessante. O próximo passo seria defini
