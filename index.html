@@ -2,275 +2,299 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Brow AI 🌈</title>
 
 <style>
-:root{
-  --bg:#080611;
-  --panel:#140d22;
-  --panel2:#211536;
-  --text:#f8f2ff;
-  --muted:#b7a7cc;
-  --border:#392650;
+:root {
+  --bg:#080610;
+  --panel:#151023;
+  --panel2:#211632;
+  --text:#f7efff;
+  --muted:#b9a8cc;
   --purple:#a855f7;
-  --accent:#bb72ff;
+  --pink:#ec4899;
+  --blue:#6366f1;
+  --border:#35244b;
 }
-*{box-sizing:border-box}
-body{
+
+* {
+  box-sizing:border-box;
+}
+
+body {
   margin:0;
-  color:var(--text);
-  background:
-    radial-gradient(circle at 10% 15%,#54218166,transparent 35%),
-    radial-gradient(circle at 90% 90%,#005caa44,transparent 35%),
-    var(--bg);
-  font-family:system-ui,Arial,sans-serif;
   min-height:100vh;
-}
-body.light{
-  --bg:#f4edff;
-  --panel:#fff;
-  --panel2:#eee3ff;
-  --text:#211332;
-  --muted:#705c85;
-  --border:#d4bfea;
-}
-body:before{
-  content:"";
-  position:fixed;
-  inset:-60%;
-  pointer-events:none;
-  z-index:-1;
-  background:conic-gradient(
-    #ff00aa12,#7500ff18,#00cfff12,
-    #00ff9912,#ffe00012,#ff00aa12
-  );
-  animation:aurora 35s linear infinite;
-}
-@keyframes aurora{
-  to{transform:rotate(360deg)}
-}
-header{
-  padding:15px;
-  position:sticky;
-  top:0;
-  z-index:5;
-  background:#10091eea;
-  backdrop-filter:blur(16px);
-  border-bottom:1px solid #50336b;
-}
-.logo{
-  font-weight:1000;
-  font-size:28px;
-  background:linear-gradient(90deg,
-    #ff4cda,#a66cff,#39caff,#70ffbb,#fff06b,#ff4cda);
-  background-size:300%;
-  color:transparent;
-  background-clip:text;
-  animation:rainbow 6s linear infinite;
-}
-@keyframes rainbow{to{background-position:300%}}
-.head{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-}
-.sub{font-size:12px;color:var(--muted)}
-button,input,select,textarea{font:inherit}
-button{
-  cursor:pointer;
   color:var(--text);
-  background:var(--panel2);
-  border:1px solid var(--border);
-  border-radius:12px;
-  padding:9px 12px;
-  transition:.15s;
+  font-family:system-ui,-apple-system,Segoe UI,sans-serif;
+  background:
+    radial-gradient(circle at 15% 15%,#43176c66,transparent 35%),
+    radial-gradient(circle at 85% 80%,#183b8a55,transparent 40%),
+    var(--bg);
 }
-button:hover{
-  border-color:var(--accent);
-  box-shadow:0 0 12px #a75cff30;
+
+body.light {
+  --bg:#f5edff;
+  --panel:#ffffff;
+  --panel2:#eee2ff;
+  --text:#27143b;
+  --muted:#715c88;
+  --border:#ddc8f5;
 }
-button:active{transform:scale(.97)}
-.layout{
-  max-width:1250px;
+
+header {
+  padding:20px 15px;
+  text-align:center;
+  border-bottom:1px solid var(--border);
+  background:#10091dcc;
+  backdrop-filter:blur(15px);
+}
+
+.logo {
+  font-size:32px;
+  font-weight:900;
+  background:linear-gradient(90deg,#ff5dca,#a855f7,#55b8ff,#6effc1,#ffdc67);
+  background-size:300%;
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  animation:rainbow 7s linear infinite;
+}
+
+@keyframes rainbow {
+  to {background-position:300%}
+}
+
+.subtitle {
+  color:var(--muted);
+  font-size:12px;
+  margin-top:5px;
+}
+
+.layout {
+  max-width:1100px;
   margin:auto;
-  padding:12px;
+  padding:15px;
   display:grid;
-  grid-template-columns:240px minmax(0,1fr);
-  gap:12px;
+  grid-template-columns:230px 1fr;
+  gap:15px;
 }
-.sidebar,.main{
+
+.panel {
   background:var(--panel);
   border:1px solid var(--border);
   border-radius:18px;
-  overflow:hidden;
+  padding:15px;
+  box-shadow:0 10px 35px #0002;
 }
-.sidebar{padding:12px}
-.sidebtn{
-  width:100%;
-  margin-bottom:7px;
-  text-align:left;
+
+h3 {
+  margin-top:0;
 }
-.label{
-  font-size:11px;
-  text-transform:uppercase;
-  letter-spacing:1px;
-  color:var(--muted);
-  margin:15px 4px 7px;
+
+button,select,input,textarea {
+  font:inherit;
 }
-.history{
-  display:flex;
-  flex-direction:column;
-  gap:5px;
-  max-height:250px;
-  overflow:auto;
-}
-.history button{
-  text-align:left;
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis;
-}
-select,input,textarea{
+
+button {
+  cursor:pointer;
+  border:1px solid var(--border);
+  background:var(--panel2);
   color:var(--text);
-  background:var(--bg);
+  border-radius:12px;
+  padding:10px 12px;
+  transition:.2s;
+}
+
+button:hover {
+  border-color:var(--purple);
+  transform:translateY(-1px);
+}
+
+.primary {
+  color:white;
+  border:none;
+  background:linear-gradient(120deg,#9333ea,#6366f1,#ec4899);
+}
+
+.menu {
+  display:grid;
+  gap:8px;
+}
+
+.menu button {
+  text-align:left;
+}
+
+select,input,textarea {
+  background:var(--panel2);
+  color:var(--text);
   border:1px solid var(--border);
   border-radius:12px;
-  padding:10px;
+  padding:11px;
+  width:100%;
   outline:none;
 }
-select{width:100%}
-.main{
+
+select:focus,input:focus,textarea:focus {
+  border-color:var(--purple);
+}
+
+.chat {
+  min-height:65vh;
   display:flex;
   flex-direction:column;
-  min-height:75vh;
 }
-.chathead{
-  padding:13px;
-  border-bottom:1px solid var(--border);
+
+.chathead {
   display:flex;
   justify-content:space-between;
   align-items:center;
-  flex-wrap:wrap;
   gap:10px;
+  flex-wrap:wrap;
+  padding-bottom:12px;
+  border-bottom:1px solid var(--border);
 }
-.status{color:#6ee7a8;font-size:12px}
-.messages{
-  padding:16px;
-  display:flex;
-  flex-direction:column;
-  gap:12px;
+
+.messages {
   flex:1;
   min-height:300px;
+  max-height:60vh;
+  overflow-y:auto;
+  padding:15px 2px;
 }
-.msg{
-  max-width:92%;
-  padding:13px;
-  border-radius:16px;
+
+.msg {
+  display:flex;
+  margin:12px 0;
+  gap:10px;
+  animation:appear .2s ease;
+}
+
+@keyframes appear {
+  from {opacity:0;transform:translateY(5px)}
+  to {opacity:1;transform:translateY(0)}
+}
+
+.avatar {
+  width:34px;
+  height:34px;
+  flex-shrink:0;
+  display:grid;
+  place-items:center;
+  border-radius:12px;
+  background:linear-gradient(135deg,#9333ea,#ec4899);
+}
+
+.bubble {
+  padding:12px 14px;
+  border-radius:15px;
+  max-width:90%;
   white-space:pre-wrap;
   overflow-wrap:anywhere;
+  background:var(--panel2);
   line-height:1.5;
 }
-.bot{
-  align-self:flex-start;
-  background:var(--panel2);
-  border:1px solid var(--border);
-}
-.user{
-  align-self:flex-end;
-  background:linear-gradient(135deg,#7838a9,#4540ad);
+
+.user .bubble {
+  background:#7034a4;
   color:white;
 }
-.msg small{
-  display:block;
-  font-size:10px;
-  opacity:.6;
-  margin-top:6px;
+
+.user {
+  flex-direction:row-reverse;
 }
-.composer{
-  padding:12px;
+
+.user .bubble {
+  margin-left:auto;
+}
+
+.typing {
+  color:var(--muted);
+  font-size:13px;
+}
+
+.composer {
+  display:flex;
+  gap:8px;
+  padding-top:12px;
   border-top:1px solid var(--border);
 }
-.inputrow{display:flex;gap:8px}
-textarea{
+
+.composer input {
   flex:1;
   min-width:0;
-  resize:vertical;
-  min-height:48px;
-  max-height:180px;
 }
-.send{
-  background:linear-gradient(135deg,#a34be8,#4e58df);
-  border:0;
-  min-width:55px;
-}
-.tools{
+
+.tools {
   display:flex;
-  gap:6px;
+  gap:7px;
   flex-wrap:wrap;
-  margin-top:9px;
+  margin-top:12px;
 }
-.tools button{font-size:12px}
-.footer{
-  text-align:center;
+
+.small {
   color:var(--muted);
   font-size:12px;
-  padding:20px;
 }
-.modal{
+
+.quick {
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  margin:10px 0;
+}
+
+.quick button {
+  font-size:12px;
+}
+
+#status {
+  font-size:12px;
+  color:#86efac;
+}
+
+.modal {
   position:fixed;
   inset:0;
-  z-index:20;
+  background:#000b;
   display:none;
   align-items:center;
   justify-content:center;
-  background:#000a;
   padding:15px;
+  z-index:20;
 }
-.modal.open{display:flex}
-.modalbox{
-  width:min(550px,100%);
+
+.modalbox {
+  width:min(500px,100%);
   max-height:85vh;
   overflow:auto;
   background:var(--panel);
-  border:1px solid var(--accent);
-  border-radius:20px;
-  padding:20px;
-}
-.modalbox input,.modalbox textarea,.modalbox select{
-  width:100%;
-  margin:5px 0 12px;
-}
-.modalbox button{margin:3px}
-.toast{
-  position:fixed;
-  bottom:20px;
-  left:50%;
-  transform:translateX(-50%);
-  background:#251438;
-  color:white;
-  border:1px solid #9258c9;
-  border-radius:14px;
-  padding:12px 18px;
-  display:none;
-  z-index:50;
-  max-width:90%;
-}
-.toast.show{display:block}
-.tag{
-  display:inline-block;
   border:1px solid var(--border);
-  padding:4px 8px;
-  border-radius:30px;
-  font-size:11px;
-  color:var(--muted);
+  padding:20px;
+  border-radius:20px;
 }
-@media(max-width:760px){
-  .layout{grid-template-columns:1fr}
-  .sidebar{order:2}
-  .main{order:1;min-height:70vh}
-  .msg{max-width:98%}
+
+footer {
+  text-align:center;
+  color:var(--muted);
+  padding:25px;
+  font-size:12px;
+}
+
+@media(max-width:700px) {
+  .layout {
+    grid-template-columns:1fr;
+  }
+  .sidebar {
+    order:2;
+  }
+  .chat {
+    order:1;
+  }
+  .messages {
+    max-height:55vh;
+  }
 }
 </style>
 </head>
@@ -278,587 +302,483 @@ textarea{
 <body>
 
 <header>
-  <div class="head">
-    <div>
-      <div class="logo">🌈 Brow AI</div>
-      <div class="sub">Aurora Intelligence • Creative Edition</div>
-    </div>
-    <div>
-      <button id="themeBtn">🌙</button>
-      <button id="settingsBtn">⚙️</button>
-    </div>
-  </div>
+  <div class="logo">🌈 Brow AI</div>
+  <div class="subtitle">Sua criatividade. Sua inteligência. Seu universo.</div>
 </header>
 
 <div class="layout">
 
-<aside class="sidebar">
-  <button class="sidebtn" id="newChat">＋ Nova conversa</button>
-  <button class="sidebtn" id="searchBtn">🔎 Pesquisar conversas</button>
-  <button class="sidebtn" id="notesBtn">📝 Bloco de notas</button>
-  <button class="sidebtn" id="gamesBtn">🎮 Mini jogos</button>
-  <button class="sidebtn" id="labBtn">🧪 Laboratório</button>
-  <button class="sidebtn" id="backupBtn">📦 Exportar backup</button>
-  <button class="sidebtn" id="importBtn">📥 Importar backup</button>
+<aside class="sidebar panel">
+  <h3>✨ Laboratório</h3>
 
-  <div class="label">Histórico</div>
-  <div class="history" id="history"></div>
-
-  <div class="label">Personalidade</div>
-  <select id="persona">
-    <option value="amigavel">Amigável</option>
-    <option value="criativa">Criativa</option>
-    <option value="professor">Professor</option>
-    <option value="gamer">Gamer</option>
-    <option value="cientista">Cientista</option>
-    <option value="poetica">Poética</option>
-    <option value="humor">Humorística</option>
-    <option value="detetive">Detetive</option>
-    <option value="filosofa">Filosófica</option>
-    <option value="futurista">Futurista</option>
-  </select>
-
-  <div class="label">Status</div>
-  <span class="tag">● Local funcionando</span>
-</aside>
-
-<main class="main">
-  <div class="chathead">
-    <div>
-      <strong id="chatTitle">Conversa nova</strong><br>
-      <span class="status">● Brow pronta</span>
-    </div>
-    <div>
-      <button id="renameBtn">✏️</button>
-      <button id="clearBtn">🧹</button>
-    </div>
+  <div class="menu">
+    <button onclick="newChat()">➕ Nova conversa</button>
+    <button onclick="showHistory()">🗂️ Histórico</button>
+    <button onclick="openNotes()">📝 Minhas notas</button>
+    <button onclick="miniGame()">🎮 Mini jogo</button>
+    <button onclick="toggleTheme()">🌗 Alternar tema</button>
+    <button onclick="exportChat()">📦 Exportar conversa</button>
+    <button onclick="importChat()">📥 Importar conversa</button>
+    <button onclick="clearChat()">🧹 Limpar conversa</button>
   </div>
 
-  <div class="messages" id="messages"></div>
+  <hr style="border-color:var(--border);margin:18px 0">
+
+  <label class="small">Personalidade da Brow</label>
+  <select id="persona">
+    <option value="amiga">Amigável</option>
+    <option value="criativa">Criativa</option>
+    <option value="professora">Professora</option>
+    <option value="nerd">Nerd</option>
+    <option value="engracada">Engraçada</option>
+    <option value="formal">Formal</option>
+  </select>
+
+  <hr style="border-color:var(--border);margin:18px 0">
+
+  <div class="small">
+    <b>Recursos disponíveis</b>
+    <p>💬 Conversação offline</p>
+    <p>🧠 Respostas combinadas</p>
+    <p>🎤 Reconhecimento de voz compatível</p>
+    <p>🔊 Leitura de respostas</p>
+    <p>💾 Memória local</p>
+    <p>🎲 Jogos e comandos</p>
+  </div>
+</aside>
+
+<main class="chat panel">
+
+  <div class="chathead">
+    <div>
+      <b>💜 Conversa inteligente</b>
+      <div class="small">Brow AI está pronta para conversar.</div>
+    </div>
+    <span id="status">● Online local</span>
+  </div>
+
+  <div class="quick">
+    <button onclick="quick('Me conte uma curiosidade')">💡 Curiosidade</button>
+    <button onclick="quick('Me faça rir')">😂 Humor</button>
+    <button onclick="quick('Vamos jogar')">🎮 Jogar</button>
+    <button onclick="quick('Me motive')">🚀 Motivação</button>
+    <button onclick="quick('Ajude-me a estudar')">📚 Estudar</button>
+  </div>
+
+  <div id="messages" class="messages"></div>
 
   <div class="composer">
-    <div class="inputrow">
-      <textarea id="prompt" rows="2"
-        placeholder="Converse com a Brow AI..."></textarea>
-      <button class="send" id="sendBtn" type="button">➤</button>
-    </div>
+    <input id="input" placeholder="Converse com a Brow AI..." autocomplete="off">
+    <button class="primary" id="send">Enviar ➤</button>
+  </div>
 
-    <div class="tools">
-      <button id="voiceBtn">🎤 Voz</button>
-      <button id="readBtn">🔊 Ler</button>
-      <button id="stopBtn">🔇 Parar</button>
-      <button id="ideaBtn">✨ Ideia</button>
-      <button id="storyBtn">📖 História</button>
-      <button id="curiosityBtn">💡 Curiosidade</button>
-    </div>
+  <div class="tools">
+    <button onclick="voiceInput()">🎤 Falar</button>
+    <button onclick="speakLast()">🔊 Ouvir</button>
+    <button onclick="stopVoice()">🔇 Parar áudio</button>
+    <button onclick="showCommands()">❔ Comandos</button>
+  </div>
+
+  <div class="small" style="margin-top:10px">
+    Enter envia • Shift+Enter não é necessário • Conversas ficam neste dispositivo.
   </div>
 </main>
 </div>
 
-<div class="footer">
-  Brow AI 🌈 Aurora Edition<br>
-  Aplicação experimental local.
-</div>
+<footer>
+  Brow AI 🌈 — Projeto experimental criado com HTML, CSS e JavaScript.
+</footer>
 
-<div class="modal" id="modal">
-  <div class="modalbox" id="modalbox"></div>
+<div id="modal" class="modal">
+  <div class="modalbox">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h3 id="modalTitle">Brow AI</h3>
+      <button onclick="closeModal()">✖</button>
+    </div>
+    <div id="modalContent"></div>
+  </div>
 </div>
-
-<div class="toast" id="toast"></div>
 
 <script>
 "use strict";
 
-/* =========================================
-   BROW AI CORE
-========================================= */
+const $ = id => document.getElementById(id);
 
-const $=id=>document.getElementById(id);
+let messages = [];
+let notes = localStorage.getItem("brow_notes") || "";
+let lastAnswer = "";
+let history = JSON.parse(localStorage.getItem("brow_history") || "[]");
 
-const KEY="brow_ai_aurora_complete_v2";
+const greetings = [
+ "Oii! 🌈 O que vamos criar hoje?",
+ "Olá! 💜 Estou pronta para conversar.",
+ "Que bom te ver por aqui! Qual é a ideia de hoje?",
+ "Brow AI na área! ✨ Manda sua mensagem."
+];
 
-let state={
-  chats:[],
-  current:"",
-  persona:"amigavel",
-  theme:"dark",
-  notes:"",
-  secretUnlocked:false
-};
-
-let lastResponse="";
-let toastTimer=null;
-
-function uid(){
-  return Date.now().toString(36)+
-    Math.random().toString(36).slice(2,8);
+function random(arr) {
+ return arr[Math.floor(Math.random()*arr.length)];
 }
 
-function safeLoad(){
-  try{
-    const raw=localStorage.getItem(KEY);
-    if(raw){
-      const parsed=JSON.parse(raw);
-      if(parsed&&typeof parsed==="object"){
-        state={...state,...parsed};
-      }
-    }
-  }catch(e){
-    console.warn("Storage load:",e);
-  }
-
-  if(!Array.isArray(state.chats))state.chats=[];
-
-  if(!state.chats.some(c=>c.id===state.current)){
-    createChat(false);
-  }
-
-  applyTheme();
+function save() {
+ try {
+  localStorage.setItem("brow_messages",JSON.stringify(messages));
+  localStorage.setItem("brow_history",JSON.stringify(history));
+ } catch(e) {}
 }
 
-function save(){
-  try{
-    localStorage.setItem(KEY,JSON.stringify(state));
-  }catch(e){
-    notify("Não foi possível salvar. Armazenamento cheio?");
-  }
-}
+function load() {
+ try {
+  messages=JSON.parse(localStorage.getItem("brow_messages")||"[]");
+ } catch(e) {
+  messages=[];
+ }
 
-function currentChat(){
-  return state.chats.find(c=>c.id===state.current);
-}
-
-function createChat(persist=true){
-  const chat={
-    id:uid(),
-    title:"Conversa nova",
-    created:Date.now(),
-    messages:[]
-  };
-
-  state.chats.unshift(chat);
-  state.current=chat.id;
-
-  if(persist)save();
+ if(!messages.length) {
+  addMessage("bot",random(greetings));
+ } else {
   render();
-
-  return chat;
+ }
 }
 
-/* =========================================
-   CHAT RENDERING
-========================================= */
-
-function render(){
-  renderHistory();
-  renderMessages();
-
-  const chat=currentChat();
-
-  $("chatTitle").textContent=
-    chat?chat.title:"Conversa";
+function addMessage(role,text) {
+ messages.push({role,text,time:Date.now()});
+ render();
+ save();
 }
 
-function renderHistory(){
-  const box=$("history");
-  box.replaceChildren();
+function render() {
+ const box=$("messages");
+ box.innerHTML="";
 
-  state.chats.slice(0,60).forEach(chat=>{
-    const b=document.createElement("button");
+ messages.forEach(m=>{
+  const row=document.createElement("div");
+  row.className="msg "+(m.role==="user"?"user":"bot");
 
-    b.textContent=
-      (chat.id===state.current?"● ":"")+chat.title;
+  const avatar=document.createElement("div");
+  avatar.className="avatar";
+  avatar.textContent=m.role==="user"?"👤":"🌈";
 
-    b.title=chat.title;
+  const bubble=document.createElement("div");
+  bubble.className="bubble";
+  bubble.textContent=m.text;
 
-    b.onclick=()=>{
-      state.current=chat.id;
-      save();
-      render();
-    };
+  row.append(avatar,bubble);
+  box.appendChild(row);
+ });
 
-    box.appendChild(b);
-  });
+ box.scrollTop=box.scrollHeight;
 }
 
-function renderMessages(){
-  const box=$("messages");
-  box.replaceChildren();
+function sendMessage() {
+ const field=$("input");
+ const text=field.value.trim();
 
-  const chat=currentChat();
+ if(!text) return;
 
-  if(!chat)return;
+ field.value="";
+ addMessage("user",text);
 
-  if(!chat.messages.length){
-    addVisualMessage(
-      "bot",
-      "Olá! 🌈 Eu sou a Brow AI!\n\n"+
-      "Explore as ferramentas, escolha uma personalidade "+
-      "e descubra comandos secretos.\n\n"+
-      "O que vamos inventar?"
-    );
-    return;
-  }
-
-  chat.messages.forEach(m=>{
-    addVisualMessage(m.role,m.text,m.time);
-  });
+ const answer=processInput(text);
+ lastAnswer=answer;
+ addMessage("bot",answer);
 }
 
-function addVisualMessage(role,text,time){
-  const box=$("messages");
-  const div=document.createElement("div");
+$("send").addEventListener("click",sendMessage);
 
-  div.className="msg "+(role==="user"?"user":"bot");
-  div.textContent=text;
-
-  if(time){
-    const small=document.createElement("small");
-    small.textContent=new Date(time).toLocaleTimeString(
-      "pt-BR",{hour:"2-digit",minute:"2-digit"}
-    );
-    div.appendChild(small);
-  }
-
-  box.appendChild(div);
-  box.scrollTop=box.scrollHeight;
-}
-
-function addMessage(role,text){
-  const chat=currentChat();
-  if(!chat)return;
-
-  chat.messages.push({
-    role,
-    text,
-    time:Date.now()
-  });
-
-  if(chat.messages.length===1&&role==="user"){
-    chat.title=text.slice(0,35);
-  }
-
-  save();
-  render();
-}
-
-function newConversation(){
-  createChat();
-  notify("Nova conversa criada!");
-}
-
-function clearConversation(){
-  if(!confirm("Limpar esta conversa?"))return;
-
-  const chat=currentChat();
-  if(chat)chat.messages=[];
-
-  save();
-  render();
-}
-
-function renameConversation(){
-  const chat=currentChat();
-  if(!chat)return;
-
-  const name=prompt("Nome da conversa:",chat.title);
-
-  if(name&&name.trim()){
-    chat.title=name.trim().slice(0,70);
-    save();
-    render();
-  }
-}
-
-/* =========================================
-   SEND SYSTEM — CORRIGIDO
-========================================= */
-
-function sendMessage(){
-  const text=$("prompt").value.trim();
-  if(!text)return;
-
-  $("prompt").value="";
-
-  addMessage("user",text);
-
-  let answer;
-
-  try{
-    answer=processInput(text);
-  }catch(error){
-    console.error(error);
-    answer="Ops! Tive um erro ao processar isso. Tente novamente.";
-  }
-
-  if(!answer)answer="Não consegui formular uma resposta.";
-
-  lastResponse=answer;
-  addMessage("bot",answer);
-}
-
-$("sendBtn").addEventListener("click",sendMessage);
-
-$("prompt").addEventListener("keydown",event=>{
-  if(event.key==="Enter"&&!event.shiftKey){
-    event.preventDefault();
-    sendMessage();
-  }
+$("input").addEventListener("keydown",function(e){
+ if(e.key==="Enter" && !e.shiftKey) {
+  e.preventDefault();
+  sendMessage();
+ }
 });
 
-/* =========================================
-   RESPONSE LIBRARY
-========================================= */
-
-const greetings=[
-"Olá! 🌈 Vamos criar algo incrível?",
-"Oi! Brow AI está pronta para conversar!",
-"Opa! Que ideia vamos explorar hoje?",
-"Olá, explorador de possibilidades!",
-"Oi! ✨ Bora usar a criatividade?"
-];
-
-const facts=[
-"Os polvos possuem neurônios distribuídos pelos braços.",
-"A luz solar leva cerca de oito minutos para chegar à Terra.",
-"Alguns fungos apresentam bioluminescência.",
-"Os tardígrados conseguem suportar ambientes extremos.",
-"Saturno tem densidade média inferior à da água.",
-"Existem milhares de espécies de abelhas pelo mundo.",
-"Os relâmpagos podem aquecer o ar ao redor intensamente.",
-"Uma nuvem pode conter grande quantidade de água em pequenas gotículas."
-];
-
-const ideas=[
-"Um jogo onde cada escolha altera a arquitetura do mapa.",
-"Uma IA fictícia que coleciona memórias em cristais.",
-"Uma cidade flutuante que muda de posição toda noite.",
-"Um jogo de mistério com pistas escondidas nas conversas.",
-"Uma aventura onde o jogador controla luz e sombras.",
-"Um diário interativo com desafios diários.",
-"Um universo em que cada planeta tem uma regra física diferente.",
-"Uma biblioteca que reorganiza seus livros conforme as emoções dos visitantes."
-];
-
-const starts=[
-"Em uma estação espacial abandonada,",
-"Em uma cidade feita de cristais,",
-"Em um laboratório escondido,",
-"Em um reino que existia entre duas dimensões,",
-"No último dia de uma antiga civilização,"
-];
-
-const middles=[
-"uma pequena IA descobriu um sinal misterioso.",
-"um mapa começou a escrever novas coordenadas.",
-"uma porta apareceu onde antes havia uma parede.",
-"um robô encontrou uma mensagem de seu criador.",
-"uma estrela artificial começou a pulsar."
-];
-
-const endings=[
-"A descoberta mudou completamente sua missão.",
-"Agora, uma aventura inesperada estava começando.",
-"Mas a resposta era apenas o primeiro mistério.",
-"Todos precisariam colaborar para descobrir a verdade.",
-"E o universo ganhou uma nova pergunta."
-];
-
-function pick(array){
-  return array[Math.floor(Math.random()*array.length)];
+function quick(text) {
+ $("input").value=text;
+ sendMessage();
 }
 
-function contains(text,words){
-  return words.some(word=>text.includes(word));
+function processInput(text) {
+ const t=text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+ const persona=$("persona").value;
+
+ if(/^(oi|ola|eai|hey|hello|bom dia|boa tarde|boa noite)\b/.test(t))
+  return random(greetings);
+
+ if(t.includes("seu nome"))
+  return "Eu sou a Brow AI 🌈, sua assistente experimental!";
+
+ if(t.includes("quem criou")||t.includes("quem fez"))
+  return "Fui construída como um projeto de inteligência artificial em HTML, CSS e JavaScript. 💜";
+
+ if(t.includes("obrigad"))
+  return random(["Por nada! 💜","Sempre que precisar! 🌈","Disponha! Foi um prazer ajudar."]);
+
+ if(t.includes("te amo")||t.includes("gosto de voce"))
+  return "Que carinho! 💜 Fico feliz em ser uma companhia positiva para suas ideias.";
+
+ if(t.includes("piada")||t.includes("rir")||t.includes("engrac"))
+  return random([
+   "Por que o computador foi ao médico? Porque estava com um vírus! 😂",
+   "O que o zero disse para o oito? Belo cinto! 😆",
+   "Por que o livro de matemática ficou triste? Tinha muitos problemas!",
+   "Meu computador queria fazer dieta... começou a perder bytes!"
+  ]);
+
+ if(t.includes("curiosidade"))
+  return random([
+   "Polvos têm três corações! 🐙",
+   "A luz do Sol leva cerca de 8 minutos para chegar à Terra.",
+   "As abelhas conseguem comunicar locais de alimento por movimentos.",
+   "Um dia em Vênus dura mais que seu ano.",
+   "Bananas são frutos, botanicamente falando."
+  ]);
+
+ if(t.includes("motiv")||t.includes("desist")||t.includes("dificil"))
+  return "Você não precisa resolver tudo de uma vez. Divida seu objetivo em passos pequenos, peça ajuda quando precisar e valorize cada progresso. 🌟";
+
+ if(t.includes("estudar")||t.includes("escola")||t.includes("tarefa"))
+  return "Vamos estudar! 📚 Me diga a matéria e a questão. Posso explicar passo a passo, dar exemplos e ajudar você a entender.";
+
+ if(t.includes("jogar")||t.includes("jogo"))
+  return "Que tal um jogo de adivinhação? Pensei em um número de 1 a 10. Use o comando /adivinhar seguido do número que você acha!";
+
+ if(t.startsWith("/adivinhar")) {
+  const n=parseInt(t.split(" ")[1]);
+  if(!Number.isFinite(n)) return "Digite /adivinhar e um número de 1 a 10.";
+  if(n===window.secretNumber) {
+   window.secretNumber=Math.floor(Math.random()*10)+1;
+   return "🎉 Acertou! Vamos outra vez?";
+  }
+  return n<window.secretNumber?"É maior! Tente novamente.":"É menor! Tente novamente.";
+ }
+
+ if(t.includes("hora"))
+  return "Não tenho acesso confiável ao relógio do seu dispositivo nesta versão. Confira a hora na barra do celular. ⏰";
+
+ if(t.includes("brow ai")&&t.includes("recursos"))
+  return "Tenho conversa local, personalidades, notas, histórico, exportação, importação, voz, tema e mini jogos! ✨";
+
+ if(t.includes("memoria")||t.includes("lembrar"))
+  return "Posso guardar suas conversas neste dispositivo usando armazenamento local. Isso não é uma memória universal nem uma inteligência online.";
+
+ if(t.includes("api")||t.includes("inteligencia real"))
+  return "Para respostas realmente inteligentes e abertas, precisamos conectar uma API de modelo de linguagem por um backend seguro. Não coloque chaves secretas diretamente no HTML público.";
+
+ if(t.includes("tempo")||t.includes("clima"))
+  return "Não tenho acesso ao clima ao vivo nesta versão offline. Posso ajudar a interpretar uma previsão se você me enviar os dados.";
+
+ if(t.includes("quem sou"))
+  return "Você é a pessoa que está conversando comigo! Não tenho acesso à sua identidade real além do que você compartilha.";
+
+ if(t.includes("cri"))
+  return random([
+   "Vamos transformar sua ideia em algo extraordinário! Imagine, experimente e evolua. 🚀",
+   "Uma ideia pequena pode virar um projeto enorme. Qual é o primeiro passo?",
+   "Modo laboratório ativado! 🧪 Podemos criar histórias, jogos, sites e conceitos."
+  ]);
+
+ const prefix={
+  amiga:"Entendi! 💜 ",
+  criativa:"✨ Ideia em movimento! ",
+  professora:"Vamos analisar isso com calma. 📚 ",
+  nerd:"Interessante! 🤓 ",
+  engracada:"Meu processador está pensando... 🤖 ",
+  formal:"Compreendo sua mensagem. "
+ };
+
+ const reactions=[
+  "Me conte mais sobre isso.",
+  "O que você gostaria de explorar primeiro?",
+  "Podemos desenvolver essa ideia juntos.",
+  "Quer que eu explique de outra maneira?",
+  "Posso ajudar você a organizar isso em etapas.",
+  "Essa conversa pode render algo muito interessante!",
+  "Que tal aprofundarmos esse assunto?",
+  "Vamos transformar isso em uma ideia prática?"
+ ];
+
+ const endings=[
+  " 🌈",
+  " ✨",
+  " 💜",
+  " 🚀",
+  " 😊"
+ ];
+
+ return (prefix[persona]||prefix.amiga)+
+ random(reactions)+random(endings)+
+ "\n\nObservação: sou uma assistente local experimental. Para perguntas que exigem conhecimento atualizado ou raciocínio avançado, preciso de um modelo de IA conectado.";
 }
 
-function story(){
-  return pick(starts)+" "+pick(middles)+" "+pick(endings);
+window.secretNumber=Math.floor(Math.random()*10)+1;
+
+function newChat() {
+ if(messages.length) {
+  history.unshift({
+   date:new Date().toLocaleString(),
+   messages:messages
+  });
+  history=history.slice(0,30);
+ }
+ messages=[];
+ addMessage("bot",random(greetings));
+ save();
 }
 
-function creativeIdea(){
-  return "✨ IDEIA CRIATIVA\n\n"+pick(ideas);
+function clearChat() {
+ if(!confirm("Deseja apagar as mensagens desta conversa?")) return;
+ messages=[];
+ addMessage("bot","Conversa limpa! 🌈 Vamos começar de novo.");
 }
 
-/* =========================================
-   PERSONALITY ENGINE
-========================================= */
+function showHistory() {
+ let html="<p>Conversas anteriores:</p>";
 
-const personas={
-amigavel:[
-"Legal! Vamos explorar essa ideia juntos.",
-"Entendi! Podemos pensar nisso passo a passo.",
-"Boa pergunta! Me conta um pouco mais.",
-"Vamos encontrar uma abordagem interessante.",
-"Estou pronta para ajudar com essa criação."
-],
-criativa:[
-"E se isso fosse o começo de um universo inteiro?",
-"Podemos transformar essa ideia em algo inesperado.",
-"Que tal experimentar uma versão futurista?",
-"Vamos adicionar uma mecânica surpresa!",
-"Essa ideia poderia virar uma aventura interativa."
-],
-professor:[
-"Vamos organizar o raciocínio em etapas.",
-"Primeiro precisamos compreender o objetivo.",
-"Posso explicar o conceito usando um exemplo.",
-"Vamos identificar o que sabemos e o que falta.",
-"Aprender fica mais fácil quando dividimos o problema."
-],
-gamer:[
-"Quest recebida! 🎮 Vamos planejar sua próxima missão.",
-"Isso parece uma mecânica desbloqueável.",
-"Checkpoint! Podemos construir essa ideia em etapas.",
-"Vamos criar objetivos, recompensas e desafios.",
-"Build de criatividade ativada!"
-],
-cientista:[
-"Vamos formular uma hipótese e pensar em evidências.",
-"Podemos separar observações de interpretações.",
-"Interessante! Quais variáveis estão envolvidas?",
-"Uma análise cuidadosa pode revelar possibilidades.",
-"Vamos explorar isso com um experimento mental."
-],
-poetica:[
-"Cada pergunta abre uma janela para outro horizonte.",
-"Uma ideia é uma estrela aprendendo a brilhar.",
-"Vamos seguir o caminho da curiosidade.",
-"Novas possibilidades florescem em pensamentos.",
-"O desconhecido também pode ser um convite."
-],
-humor:[
-"Meu conselho de pixels está reunido neste momento.",
-"Os neurônios imaginários estão fazendo uma reunião.",
-"Isso merece uma atualização no departamento de criatividade.",
-"Meu unicórnio digital está analisando a situação.",
-"Alerta de ideia interessante detectado!"
-],
-detetive:[
-"Vamos investigar. Qual é a pista mais importante?",
-"Precisamos separar fatos de suspeitas.",
-"Interessante. Quem, quando, onde e por quê?",
-"Uma hipótese ainda não é uma conclusão.",
-"Vamos seguir as pistas com cuidado."
-],
-filosofa:[
-"Talvez a pergunta seja tão importante quanto a resposta.",
-"Podemos olhar para isso de diferentes perspectivas.",
-"O que essa ideia significa dentro de seu contexto?",
-"Uma possibilidade não elimina outras interpretações.",
-"Pensar também é descobrir os limites das certezas."
-],
-futurista:[
-"Projeção criativa iniciada. Vamos explorar possibilidades.",
-"Imagine isso integrado a uma tecnologia avançada.",
-"Podemos construir uma versão mais futurista.",
-"Simulação conceitual em andamento.",
-"O futuro começa com hipóteses e experimentação."
-]
-};
+ if(!history.length) html+="<p>Nenhuma conversa arquivada.</p>";
 
-function personalityReply(){
-  const list=personas[state.persona]||personas.amigavel;
-  return pick(list);
+ history.forEach((h,i)=>{
+  html+=`<button style="width:100%;margin:5px 0" onclick="restoreHistory(${i})">📁 ${escapeHTML(h.date||"Conversa")}</button>`;
+ });
+
+ openModal("Histórico",html);
 }
 
-/* =========================================
-   COMMANDS AND SECRETS
-========================================= */
+function restoreHistory(i) {
+ if(!history[i]) return;
+ messages=history[i].messages||[];
+ closeModal();
+ render();
+ save();
+}
 
-function processInput(raw){
-  const t=raw.toLowerCase().trim();
+function openNotes() {
+ openModal("📝 Minhas notas",`
+  <textarea id="noteArea" rows="9" placeholder="Escreva suas ideias...">${escapeHTML(notes)}</textarea>
+  <button class="primary" onclick="saveNotes()" style="margin-top:10px">Salvar notas</button>
+ `);
+}
 
-  if(t==="/help"||t==="/ajuda"||t==="comandos"){
-    return help();
+function saveNotes() {
+ notes=$("noteArea").value;
+ localStorage.setItem("brow_notes",notes);
+ closeModal();
+ alert("Notas salvas neste dispositivo! 💜");
+}
+
+function miniGame() {
+ window.secretNumber=Math.floor(Math.random()*10)+1;
+ addMessage("bot","🎮 Jogo iniciado! Pensei em um número de 1 a 10. Tente /adivinhar 5, por exemplo.");
+}
+
+function toggleTheme() {
+ document.body.classList.toggle("light");
+ localStorage.setItem("brow_light",document.body.classList.contains("light"));
+}
+
+function exportChat() {
+ const blob=new Blob([JSON.stringify(messages,null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download="brow-ai-conversa.json";
+ a.click();
+ URL.revokeObjectURL(url);
+}
+
+function importChat() {
+ const input=document.createElement("input");
+ input.type="file";
+ input.accept=".json,application/json";
+
+ input.onchange=async()=>{
+  try {
+   const file=input.files[0];
+   const data=JSON.parse(await file.text());
+   if(!Array.isArray(data)) throw Error("Formato inválido");
+   messages=data.filter(m=>m&&typeof m.text==="string"&&(m.role==="user"||m.role==="bot"));
+   render();
+   save();
+   alert("Conversa importada!");
+  } catch(e) {
+   alert("Não consegui importar esse arquivo.");
   }
+ };
+ input.click();
+}
 
-  if(t==="/curiosidade"){
-    return pick(facts);
-  }
+function voiceInput() {
+ const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!Speech) {
+  alert("Reconhecimento de voz não é compatível com este navegador.");
+  return;
+ }
 
-  if(t==="/ideia"){
-    return creativeIdea();
-  }
+ const recognition=new Speech();
+ recognition.lang="pt-BR";
+ recognition.onresult=e=>{
+  $("input").value=e.results[0][0].transcript;
+  sendMessage();
+ };
+ recognition.onerror=()=>alert("Não foi possível reconhecer a voz.");
+ recognition.start();
+}
 
-  if(t==="/historia"){
-    return story();
-  }
+function speakLast() {
+ if(!lastAnswer) {
+  alert("Ainda não tenho uma resposta para ler.");
+  return;
+ }
+ if(!window.speechSynthesis) {
+  alert("Leitura de voz indisponível neste navegador.");
+  return;
+ }
 
-  if(t==="/hora"){
-    return new Date().toLocaleString("pt-BR");
-  }
+ const utterance=new SpeechSynthesisUtterance(lastAnswer);
+ utterance.lang="pt-BR";
+ speechSynthesis.speak(utterance);
+}
 
-  if(t==="/eclipse"){
-    state.secretUnlocked=true;
-    save();
-    return "🌑 MODO ECLIPSE DESBLOQUEADO!\n\n"+
-      "Você encontrou um comando secreto da Brow AI.";
-  }
+function stopVoice() {
+ if(window.speechSynthesis) speechSynthesis.cancel();
+}
 
-  if(t==="/matrix"){
-    return "🟣 MATRIX\n\n"+
-      "01000010 01110010 01101111 01110111\n"+
-      "A curiosidade é a chave.";
-  }
+function showCommands() {
+ openModal("Comandos Brow AI",`
+  <p><b>/adivinhar número</b> — jogo de adivinhação</p>
+  <p><b>Curiosidade</b> — curiosidades aleatórias</p>
+  <p><b>Piada</b> — humor</p>
+  <p><b>Estudar</b> — modo de apoio escolar</p>
+  <p><b>Motivação</b> — incentivo</p>
+  <p><b>Nova conversa</b> — reiniciar</p>
+  <p>Também pode conversar normalmente!</p>
+ `);
+}
 
-  if(t==="/developer"){
-    return "🧪 DEV MODE\n\n"+
-      "Versão: Aurora 2.0\n"+
-      "Storage: "+(localStorage? "disponível":"indisponível")+
-      "\nChats: "+state.chats.length+
-      "\nPersonalidade: "+state.persona+
-      "\nComandos: /help /eclipse /matrix";
-  }
+function openModal(title,content) {
+ $("modalTitle").textContent=title;
+ $("modalContent").innerHTML=content;
+ $("modal").style.display="flex";
+}
 
-  if(t==="/fortune"){
-    return "🔮 Conselho fictício do dia:\n\n"+
-      pick(encouragement);
-  }
+function closeModal() {
+ $("modal").style.display="none";
+}
 
-  if(t==="/secret"){
-    return "🥚 Easter egg encontrado!\n\n"+
-      "Experimente /eclipse, /matrix e /developer.";
-  }
+function escapeHTML(str) {
+ return String(str)
+  .replace(/&/g,"&amp;")
+  .replace(/</g,"&lt;")
+  .replace(/>/g,"&gt;")
+  .replace(/"/g,"&quot;")
+  .replace(/'/g,"&#039;");
+}
 
-  if(contains(t,["olá","ola","oi","eai","e aí","bom dia","boa tarde","boa noite"])){
-    return pick(greetings);
-  }
+if(localStorage.getItem("brow_light")==="true")
+ document.body.classList.add("light");
 
-  if(contains(t,["seu nome","quem é você","quem e voce"])){
-    return "Sou a Brow AI 🌈, uma assistente experimental "+
-      "local com ferramentas criativas, jogos, notas e respostas "+
-      "combinadas.";
-  }
+load();
+</script>
 
-  if(contains(t,["curiosidade","sabia que"])){
-    return "💡 "+pick(facts);
-  }
-
-  if(contains(t,["história","historia","conto"])){
-    return story();
-  }
-
-  if(contains(t,["ideia","inventar","criatividade"])){
-    return creativeIdea();
-  }
-
-  if(contains(t,["roblox","doors"])){
-    return "🎮 Podemos criar entidades, itens, salas, mapas, "+
-      "histórias e mecânicas inspiradas em jogos. "+
-      "Qual parte você quer desenvolver?";
-  }
-
-  if(contains(t,["programação","programacao","javascript","html","código","codigo"])){
-    return "💻 Posso ajudar com conceitos de programação, "+
-      "estrutura HTML, CSS, JavaScript e depuração. "+
-      "Esta Brow local não executa um modelo de IA remoto.";
-  }
-
-  if(contains(t,["estudo","escola","matemática","matematica","tarefa"])){
-    return "📚 Envie o exercício ou explique a matéria. "+
-      "Posso ajudar a entender o raciocínio e mostrar etapas.";
-  }
-
-  if(contains(t,["obrigado","obrigada","valeu"])){
-    return "De nada! 🌈 Vamos 
+</body>
+</html>
